@@ -398,6 +398,12 @@ kbd{display:inline-block;min-width:1.5em;padding:1px 5px;border:1px solid var(--
 .cb span{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
 .cb b{font-family:var(--f-mono);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
 .cb small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.sp-quick{display:flex;flex-wrap:wrap;gap:6px}
+.spq{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+.spq b{font-size:13px;font-weight:600}
+.spq-v{font:600 14px var(--f-mono);display:inline-flex;align-items:baseline;gap:5px}
+.spq-v small{font-size:10.5px;color:var(--muted);font-weight:500}
+.spq .rollb{padding:2px 7px}
 .cb b.long{font-size:16px;line-height:1.6;word-break:break-all}
 .cb .db-add{width:100%;max-width:120px;margin-top:4px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font:12px var(--f-mono);text-align:center}
 .cb .db-add:focus{outline:none;border-color:var(--accent)}
@@ -1685,7 +1691,7 @@ const FIREBASE_CONFIG = {
   appId: "1:408083328859:web:3856e1b16e84eff45a747e",
   measurementId: "G-KHGVNGNGN5"
 };
-const BUILD_ID = '20261114234339'; // 배포 파일을 만들 때마다 바뀌는 번호예요
+const BUILD_ID = '20261115024916'; // 배포 파일을 만들 때마다 바뀌는 번호예요
 /* 다른 사이트가 이 사이트를 몰래 틀 안에 넣어 클릭을 유도하지 못하게 막아요 (배포 사이트에서만) */
 if(FIREBASE_CONFIG&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch(e){}}
 
@@ -3846,6 +3852,8 @@ const cocG=(sh,k)=>+(sh.ab.find(a=>a.k===k)||{}).v||0;
 const cocAb=(sh,k)=>sh.ab.find(a=>a.k===k);
 const cocRes=(sh,label)=>sh.res.find(r=>r.label===label);
 const cocSk=(sh,label)=>sh.sk.find(s=>s.label===label);
+/* 무기 공격 기능: 일반 기능은 이름으로, 특별 기능은 'sp:아이디'로 저장해요 (특별 기능 이름을 바꿔도 연결이 유지돼요) */
+const wpSk=(sh,key)=>{key=String(key||'');if(key.startsWith('sp:'))return (sh.sp||[]).find(s=>s.id===key.slice(3));return cocSk(sh,key)||(sh.sp||[]).find(s=>s.label===key)};
 /* 피해 보너스 · 체구 (근력 + 크기) */
 function cocDBBase(sh){
   const s=cocG(sh,'STR')+cocG(sh,'SIZ');
@@ -4000,12 +4008,15 @@ function sanHTML(sh,ro){
 }
 function combatTabHTML(c,sh,ro){
   const D=cocDB(sh),M=cocMov(sh),dodge=cocSk(sh,'회피'),hp=cocRes(sh,'체력'),san=cocRes(sh,'이성'),st=sh.st||{};
-  const skOpts=sel=>sh.sk.map(s=>`<option value="${esc(s.label)}"${s.label===sel?' selected':''}>${esc(s.label)} ${esc(s.v)}</option>`).join('');
-  const wp=(sh.wp||[]).map(x=>{const sk=cocSk(sh,x.skill);return `<div class="wp" data-wprow="${esc(x.id)}">
+  const skOpts=sel=>{const cur=wpSk(sh,sel);
+    const a=sh.sk.map(s=>`<option value="${esc(s.label)}"${cur===s?' selected':''}>${esc(s.label)} ${esc(s.v)}</option>`).join('');
+    const sp=(sh.sp||[]).map(s=>`<option value="sp:${esc(s.id)}"${cur===s?' selected':''}>✦ ${esc(s.label)} ${esc(s.v)}</option>`).join('');
+    return sp?`<optgroup label="기능">${a}</optgroup><optgroup label="특별 기능">${sp}</optgroup>`:a};
+  const wp=(sh.wp||[]).map(x=>{const sk=wpSk(sh,x.skill);return `<div class="wp" data-wprow="${esc(x.id)}">
     <div class="wp-top"><input class="wp-name" data-f="wp:${esc(x.id)}:name" value="${esc(x.name)}" maxlength="30" aria-label="무기 이름" placeholder="무기 이름">
       ${ro?'':`<button class="x ed" data-wpdel="${esc(x.id)}" aria-label="${esc(x.name)} 지우기">×</button>`}</div>
     <div class="wp-grid">
-      <label class="wf wide"><span>기능</span><select data-wpsk="${esc(x.id)}" aria-label="공격 기능">${sk?'':`<option value="${esc(x.skill||'')}" selected>${esc(x.skill||'고르기')}</option>`}${skOpts(x.skill)}</select></label>
+      <label class="wf wide"><span>기능</span><select data-wpsk="${esc(x.id)}" aria-label="공격 기능">${sk?'':`<option value="${esc(x.skill||'')}" selected>${esc(/^sp:/.test(x.skill||'')?'(지워진 특별 기능)':(x.skill||'고르기'))}</option>`}${skOpts(x.skill)}</select></label>
       <label class="wf wide"><span>피해 식</span><input data-f="wp:${esc(x.id)}:dmg" value="${esc(x.dmg)}" maxlength="40" placeholder="1D3+피해보너스 · 1D4+1/2피해보너스+1" title="피해보너스(DB), 1/2피해보너스(절반), +1 같은 고정값을 섞어 쓸 수 있어요"></label>
       <label class="wf"><span>사거리</span><input data-f="wp:${esc(x.id)}:rng" value="${esc(x.rng||'')}" maxlength="12"></label>
       <label class="wf"><span>공격 횟수</span><input data-f="wp:${esc(x.id)}:att" value="${esc(x.att||'')}" maxlength="8"></label>
@@ -4029,6 +4040,8 @@ function combatTabHTML(c,sh,ro){
     ${hp?`<div class="res" style="--resc:${safeColor(hp.color||'#c94a6b')}"><span class="res-k">체력</span><div class="res-bar"><i style="width:${Math.max(0,Math.min(100,(+hp.cur||0)/(+hp.max||1)*100))}%"></i></div><span class="res-num"><b class="hp-now">${esc(hp.cur)}</b>/${esc(hp.max)}</span></div>`:''}
     ${ro?'':`<div class="hit-row"><input class="num" data-cbdmg value="" inputmode="numeric" placeholder="0" aria-label="피해 또는 회복 양"><button class="btn sm ed" data-cbhit>피해 입기</button><button class="btn sm ed" data-cbheal>회복하기</button></div>`}
     ${stChips(sh,ro)}</section>
+  ${(sh.sp||[]).length?`<section><div class="sh-h"><h3>특별 기능</h3><span class="sh-sum">무기의 ‘기능’에서도 고를 수 있어요</span></div>
+    <div class="sp-quick">${sh.sp.map(x=>`<span class="spq"><b>✦ ${esc(x.label)}</b><span class="spq-v">${esc(x.v)}<small>${Math.floor((+x.v||0)/2)} · ${Math.floor((+x.v||0)/5)}</small></span>${ro?'':`<button class="rollb ed" data-sroll="sp:${esc(x.id)}">🎲</button>`}</span>`).join('')}</div></section>`:''}
   <section><div class="sh-h"><h3>무기</h3><span class="sh-sum">${D.db==='0'?'':'피해 보너스 '+esc(D.db)}</span></div>
     <div class="wp-list">${wp||'<p class="sheet-foot">무기가 없어요.</p>'}</div>
     ${ro?'':'<button class="ghost ed" data-wpadd style="margin-top:6px">+ 무기 추가</button>'}</section>
@@ -4101,7 +4114,7 @@ function cocClick(c,sh,d,b){
   if(d.wpdel){if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='삭제';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='×'}},3000);return true}
     sh.wp=(sh.wp||[]).filter(x=>x.id!==d.wpdel);markSheet(c);renderSheet();return true}
   const wpOf=id=>(sh.wp||[]).find(x=>x.id===id);
-  if(d.wpatk){const x=wpOf(d.wpatk);if(!x||!needLive())return true;const s=cocSk(sh,x.skill);if(!s){toast('공격에 쓸 기능을 골라 주세요');return true}
+  if(d.wpatk){const x=wpOf(d.wpatk);if(!x||!needLive())return true;const s=wpSk(sh,x.skill);if(!s){toast('공격에 쓸 기능을 골라 주세요');return true}
     const res=cocCheck(`${x.name} 공격 (${s.label})`,+s.v||0,c.id,{mal:+x.mal||0});
     if(okJ(res.j)&&res.j.v!=='고장'&&s.label!=='크툴루 신화'){s.ck=true;markSheet(c)}
     setLast(c,{label:`${x.name} 공격`,target:+s.v||0,total:res.r.total,c:res.j.c,push:false,luck:res.j.v!=='고장',sk:s.id});

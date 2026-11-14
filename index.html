@@ -1618,7 +1618,7 @@ const FIREBASE_CONFIG = {
   appId: "1:408083328859:web:3856e1b16e84eff45a747e",
   measurementId: "G-KHGVNGNGN5"
 };
-const BUILD_ID = '20261114210150'; // 배포 파일을 만들 때마다 바뀌는 번호예요
+const BUILD_ID = '20261114221544'; // 배포 파일을 만들 때마다 바뀌는 번호예요
 /* 다른 사이트가 이 사이트를 몰래 틀 안에 넣어 클릭을 유도하지 못하게 막아요 (배포 사이트에서만) */
 if(FIREBASE_CONFIG&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch(e){}}
 
@@ -3735,11 +3735,12 @@ function diceMax(expr){
 const dbPart=db=>db==='0'?'':db.startsWith('-')?db:'+'+db.replace(/^\+/,'');
 /* 피해 보너스 절반 (던지기 무기용): 1D4→1D2, 1D6→1D3, nD6→nD3, −2→−1 */
 const dbHalf=db=>{if(db==='0')return '0';if(db==='-2')return '-1';if(db==='-1')return '-1';const m=db.match(/^\+?(\d+)D(\d+)$/i);return m?`+${m[1]}D${Math.max(1,Math.floor(+m[2]/2))}`:db};
-/* 피해 식: '1d3 + 피해보너스', '1D6+DB', '1d4+(보너스 수치)', 'DB/2' 처럼 적으면 피해 보너스로 바꿔요 */
-const DB_TOKEN=/([+-]?)\s*\(?\s*(피해\s*보너스|보너스\s*수치|보너스|db)\s*(\/\s*2)?\s*\)?/gi;
+/* 피해 식: '1d3 + 피해보너스', '1D6+DB', '1d4+(보너스 수치)' 처럼 적으면 피해 보너스로 바꿔요.
+   절반은 '1/2피해보너스', '½DB', '반피해보너스', '피해보너스/2', '피해보너스 절반' 모두 돼요 */
+const DB_TOKEN=/([+-]?)\s*\(?\s*(1\s*\/\s*2|½|반)?\s*(피해\s*보너스|보너스\s*수치|보너스|db)\s*(\/\s*2|의?\s*절반|\s*½)?\s*\)?/gi;
 function wpFormula(x,sh){
   const raw=String(x.dmg||''),D=cocDB(sh);let has=false;
-  let f=raw.replace(DB_TOKEN,(m,sg,t,half)=>{has=true;const p=dbPart(half?dbHalf(D.db):D.db);return sg==='-'&&p?(p[0]==='-'?'+'+p.slice(1):'-'+p.slice(1)):p}).replace(/\s+/g,'');
+  let f=raw.replace(DB_TOKEN,(m,sg,pre,t,post)=>{has=true;const half=!!(pre||post);const p=dbPart(half?dbHalf(D.db):D.db);return sg==='-'&&p?(p[0]==='-'?'+'+p.slice(1):'-'+p.slice(1)):p}).replace(/\s+/g,'');
   const base=raw.replace(DB_TOKEN,'').replace(/\s+/g,'').replace(/[+-]+$/,'');
   if(!has&&x.db)f+=dbPart(D.db);
   f=f.replace(/^\+/,'').replace(/\+\+/g,'+').replace(/\+-/g,'-').replace(/-\+/g,'-');
@@ -3838,7 +3839,7 @@ function combatTabHTML(c,sh,ro){
       ${ro?'':`<button class="x ed" data-wpdel="${esc(x.id)}" aria-label="${esc(x.name)} 지우기">×</button>`}</div>
     <div class="wp-grid">
       <label class="wf wide"><span>기능</span><select data-wpsk="${esc(x.id)}" aria-label="공격 기능">${sk?'':`<option value="${esc(x.skill||'')}" selected>${esc(x.skill||'고르기')}</option>`}${skOpts(x.skill)}</select></label>
-      <label class="wf wide"><span>피해 식</span><input data-f="wp:${esc(x.id)}:dmg" value="${esc(x.dmg)}" maxlength="40" placeholder="1D3+피해보너스"></label>
+      <label class="wf wide"><span>피해 식</span><input data-f="wp:${esc(x.id)}:dmg" value="${esc(x.dmg)}" maxlength="40" placeholder="1D3+피해보너스 · 1D4+1/2피해보너스+1" title="피해보너스(DB), 1/2피해보너스(절반), +1 같은 고정값을 섞어 쓸 수 있어요"></label>
       <label class="wf"><span>사거리</span><input data-f="wp:${esc(x.id)}:rng" value="${esc(x.rng||'')}" maxlength="12"></label>
       <label class="wf"><span>공격 횟수</span><input data-f="wp:${esc(x.id)}:att" value="${esc(x.att||'')}" maxlength="8"></label>
       <label class="wf"><span>장탄</span><input data-f="wp:${esc(x.id)}:ammo" value="${esc(x.ammo||'')}" maxlength="8"></label>

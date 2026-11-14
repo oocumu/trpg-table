@@ -397,7 +397,11 @@ kbd{display:inline-block;min-width:1.5em;padding:1px 5px;border:1px solid var(--
 .cb{border:1px solid var(--line);border-radius:12px;padding:10px 6px;background:var(--sunk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;text-align:center}
 .cb span{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
 .cb b{font-family:var(--f-mono);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
-.cb small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}.cb .rollb{margin-top:4px}
+.cb small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.cb b.long{font-size:16px;line-height:1.6;word-break:break-all}
+.cb .db-add{width:100%;max-width:120px;margin-top:4px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font:12px var(--f-mono);text-align:center}
+.cb .db-add:focus{outline:none;border-color:var(--accent)}
+.cb .db-bad{font-style:normal;color:#c0392b}.cb .rollb{margin-top:4px}
 .hit-row{display:flex;gap:6px;align-items:center;margin:10px 0 0;flex-wrap:wrap}.hit-row .num{width:4em}
 .hp-now{color:var(--ink);font-weight:600}
 .st-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -765,6 +769,59 @@ select option{font-family:var(--f-body);background:var(--sheet);color:var(--ink)
 .ac-it.on,.ac-it:hover{background:var(--accent-soft)}
 .bp-sel{height:30px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:9px;padding:0 6px;font-size:12.5px;font-family:inherit}
 .bp-sel.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.df-step{display:inline-flex;align-items:center;height:30px;border:1px solid var(--line);background:var(--sheet);border-radius:9px;overflow:hidden}
+.df-step button{border:0;background:none;height:100%;padding:0 8px;font-size:14px;color:var(--muted)}
+.df-step button:hover{background:var(--sunk);color:var(--ink)}
+.df-step .df-val{font-size:12.5px;font-weight:600;color:var(--ink);min-width:70px;padding:0 8px}
+.df-step .bp-pin{font-size:12px;filter:grayscale(1);opacity:.5;border-left:1px solid var(--line)}
+.df-step .bp-pin[aria-pressed="true"]{filter:none;opacity:1;background:var(--gold-soft)}
+.df-step.hard{border-color:var(--accent)}.df-step.hard .df-val{background:var(--accent-soft);color:var(--accent)}
+.df-step.ext{border-color:var(--rose)}.df-step.ext .df-val{background:var(--rose-soft);color:var(--rose)}
+.df-tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;background:var(--accent-soft);color:var(--accent);vertical-align:1px}
+.df-tag.dfx{background:var(--rose-soft);color:var(--rose)}
+.df-tag.easy,.df-menu .easy b{--ez:#1d6b3a}
+.df-tag.easy{background:color-mix(in srgb,var(--ez) 13%,var(--sheet));color:var(--ez)}
+:root[data-theme="dark"] .df-tag.easy,:root[data-theme="dark"] .df-step.easy,:root[data-theme="dark"] .df-menu .easy b{--ez:#6fcf8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .df-tag.easy,:root:not([data-theme="light"]) .df-step.easy,:root:not([data-theme="light"]) .df-menu .easy b{--ez:#6fcf8f}}
+.df-step.easy{--ez:#1d6b3a;border-color:var(--ez)}.df-step.easy .df-val{background:color-mix(in srgb,var(--ez) 13%,var(--sheet));color:var(--ez)}
+.df-menu{position:fixed;z-index:2160;display:flex;flex-direction:column;gap:2px;padding:6px;min-width:230px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(30,20,60,.18)}
+.df-menu[hidden]{display:none}
+.df-menu button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:baseline;text-align:left;border:0;background:none;border-radius:8px;padding:6px 10px;color:var(--ink);cursor:pointer}
+.df-menu button:hover{background:var(--sunk)}
+.df-menu button[aria-pressed="true"]{background:var(--accent-soft)}
+.df-menu b{font-size:13px;font-weight:700}
+.df-menu span{font:600 11.5px var(--f-mono);color:var(--muted)}
+.df-menu small{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.df-menu .hard b{color:var(--accent)}.df-menu .hard.dfx b{color:var(--rose)}
+.df-menu .easy b{color:var(--ez)}
+.mac-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.mac-bar[hidden]{display:none}
+.mac-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mac-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.mac-chip i{font-style:normal;font-size:11px;color:var(--accent)}
+.mac-chip.busy{opacity:.55;pointer-events:none}
+.mac-chip.edit{color:var(--muted);font-weight:500;border-style:dashed}
+.mac-pop{width:min(380px,calc(100vw - 24px));gap:10px}
+.mac-pop>*{flex:none}
+@media (max-height:760px),(max-width:520px){.mac-list{max-height:30vh}}
+.mac-h{display:flex;align-items:center;justify-content:space-between}
+.mac-h b{font-size:14px}
+.mac-help{margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
+.mac-help code{font:11.5px var(--f-mono);background:var(--sunk);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.mac-list{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto}
+.mac-item{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--sunk)}
+.mac-item-top{display:flex;gap:6px;align-items:center}
+.mac-item input:not([type=checkbox]),.mac-add input:not([type=checkbox]),.mac-item textarea,.mac-add textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);padding:5px 8px;font-size:13px;box-sizing:border-box}
+.mac-item textarea,.mac-add textarea{font:12.5px/1.5 var(--f-mono);resize:vertical;min-height:34px}
+.mac-item input:focus,.mac-add input:focus,.mac-item textarea:focus,.mac-add textarea:focus{outline:none;border-color:var(--accent)}
+.mac-item-top .num{flex:none;width:20px;text-align:center;font:600 11px var(--f-mono);color:var(--muted)}
+.mac-item-top button{flex:none}
+.mac-item .mac-scope{font-size:11.5px}
+.mac-add{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.mac-add-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mac-scope{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.mac-scope input{width:auto;margin:0;accent-color:var(--accent)}
+.mac-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:8px 0;margin:0}
 .bp-tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;background:var(--gold-soft);color:var(--gold);vertical-align:1px}
 .cpick{position:relative;overflow:hidden;background:conic-gradient(#e44,#ec4,#4c4,#4cc,#44e,#c4c,#e44)!important;cursor:pointer;display:inline-block}
 .cpick input{position:absolute;inset:-6px;opacity:0;cursor:pointer;width:200%;height:200%}
@@ -1064,7 +1121,7 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
   .top-actions .btn span{display:none}
   .tool-btns .tl{display:none}
   .side-toggle,.side-fold{display:none!important}
-  .bp-step .bp-val{min-width:50px;padding:0 4px}.bp-step button{padding:0 7px}
+  .df-step .df-val{min-width:44px;padding:0 6px}.bp-step .bp-val{min-width:50px;padding:0 4px}.bp-step button{padding:0 7px}
   .composer .hint code,.composer .hint kbd{display:none}
   .tool-btns .btn{padding-inline:9px}
   html.has-sys .app{height:calc(100% - 38px)}
@@ -1124,6 +1181,13 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
 </style>
 
 <!-- ================= AUTH ================= -->
+<div class="view-pop mac-pop" id="macPop" hidden role="dialog" aria-label="매크로">
+  <div class="mac-h"><b>⚡ 매크로</b><button type="button" class="ghost" data-macclose aria-label="닫기">✕</button></div>
+  <p class="mac-help">채팅에 치는 명령어를 그대로 적어 두면 버튼 하나로 보내요. 여러 줄이면 위에서부터 차례로 보내요.<br><code>/r 1d100&lt;=60 관찰력</code> <code>/rb 50 근력</code> <code>/판정 이성 0/1D4</code> <code>/지문 문을 연다</code></p>
+  <div class="mac-list" id="macList"></div>
+  <form class="mac-add" id="macAdd"><input id="macName" maxlength="16" placeholder="버튼 이름 (예: 관찰력)" aria-label="버튼 이름"><textarea id="macCmd" rows="2" maxlength="600" placeholder="/r 1d100<=60 관찰력" aria-label="명령어"></textarea>
+    <div class="mac-add-row"><label class="mac-scope"><input type="checkbox" id="macRoom"> 이 방에서만</label><button class="btn sm primary" type="submit">+ 매크로 추가</button></div></form>
+</div>
 <div class="view-pop" id="viewPop" hidden role="dialog" aria-label="보기 설정">
   <div class="vp-sec"><b>테마 색상</b><div class="vp-sw" id="vpAccent"></div></div>
   <div class="vp-sec"><b>글꼴</b><div class="vp-fonts" id="vpFont"></div></div>
@@ -1464,6 +1528,7 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
           <dt><kbd>Alt</kbd>+<kbd>←</kbd><kbd>→</kbd></dt><dd>대사 · 지문 · 귓속말 바꾸기</dd>
           <dt><kbd>Alt</kbd>+<kbd>↑</kbd><kbd>↓</kbd></dt><dd>내 캐릭터 바꾸기</dd>
           <dt><kbd>Alt</kbd>+<kbd>1</kbd>~<kbd>9</kbd></dt><dd>몇 번째 내 캐릭터로 바로</dd>
+          <dt><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>~<kbd>9</kbd></dt><dd>몇 번째 매크로 실행</dd>
           <dt><kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd></dt><dd>굵게 · 기울임 · 밑줄 (Mac은 <kbd>⌘</kbd>)</dd>
           <dt><kbd>↑</kbd><kbd>↓</kbd> · <kbd>Tab</kbd></dt><dd>명령어 추천 고르기</dd>
           <dt><kbd>Esc</kbd></dt><dd>창·메뉴 닫기 · 수정 취소</dd>
@@ -1504,11 +1569,13 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
     <div class="log ooc-log" id="oocLog" aria-live="polite" hidden></div>
 
     <div class="composer" id="composer">
+      <div class="mac-bar" id="macBar" hidden></div>
       <div class="ctl-row">
         <div class="speakers" id="speakers"></div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <button class="np-pill" id="npPill" hidden></button>
-        <div class="bp-step" id="bpStep" title="CoC 보너스·패널티 주사위 · 다음 1d100 판정에 적용돼요"><button type="button" data-bp="-1" aria-label="패널티 하나 더">−</button><button type="button" class="bp-val" id="bpVal" title="누르면 보정 없음으로" aria-label="보정 초기화">🎲 보정 없음</button><button type="button" data-bp="1" aria-label="보너스 하나 더">＋</button><button type="button" class="bp-pin" id="bpPin" aria-pressed="false" title="굴린 뒤에도 보정 유지하기">📌</button></div><div class="tool-btns"><button class="btn sm" id="memoBtn" title="나만 보는 메모 (방장도 볼 수 없어요)" aria-label="내 메모">📝<span class="tl"> 메모</span></button><button class="btn sm" id="galBtn" title="방장이 띄운 이미지 모아보기" aria-label="이미지 모아보기">🖼<span class="tl"> 이미지</span></button><button class="btn sm" id="bgmBtn" title="플레이리스트" aria-label="플레이리스트">🎵<span class="tl"> 음악</span></button><button class="btn sm" id="sheetBtn" title="지금 고른 인물의 캐릭터 시트" aria-label="캐릭터 시트">📜<span class="tl"> 시트</span></button></div>
+        <div class="df-step" id="dfStep" title="판정 난이도 · 다음 1d100 판정에 적용돼요"><button type="button" class="df-val" id="dfVal" aria-label="판정 난이도 바꾸기">🎯 일반</button><button type="button" class="bp-pin" id="dfPin" aria-pressed="false" title="굴린 뒤에도 난이도 유지하기">📌</button></div>
+        <div class="bp-step" id="bpStep" title="CoC 보너스·패널티 주사위 · 다음 1d100 판정에 적용돼요"><button type="button" data-bp="-1" aria-label="패널티 하나 더">−</button><button type="button" class="bp-val" id="bpVal" title="누르면 보정 없음으로" aria-label="보정 초기화">🎲 보정 없음</button><button type="button" data-bp="1" aria-label="보너스 하나 더">＋</button><button type="button" class="bp-pin" id="bpPin" aria-pressed="false" title="굴린 뒤에도 보정 유지하기">📌</button></div><div class="tool-btns"><button class="btn sm" id="macBtn" title="매크로 · 자주 쓰는 명령어를 버튼 하나로" aria-label="매크로">⚡<span class="tl"> 매크로</span></button><button class="btn sm" id="memoBtn" title="나만 보는 메모 (방장도 볼 수 없어요)" aria-label="내 메모">📝<span class="tl"> 메모</span></button><button class="btn sm" id="galBtn" title="방장이 띄운 이미지 모아보기" aria-label="이미지 모아보기">🖼<span class="tl"> 이미지</span></button><button class="btn sm" id="bgmBtn" title="플레이리스트" aria-label="플레이리스트">🎵<span class="tl"> 음악</span></button><button class="btn sm" id="sheetBtn" title="지금 고른 인물의 캐릭터 시트" aria-label="캐릭터 시트">📜<span class="tl"> 시트</span></button></div>
         <div class="seg" id="modes">
           <button data-mode="say">대사</button><button data-mode="narr">지문</button><button data-mode="whisper">귓속말</button>
         </div>
@@ -1618,7 +1685,7 @@ const FIREBASE_CONFIG = {
   appId: "1:408083328859:web:3856e1b16e84eff45a747e",
   measurementId: "G-KHGVNGNGN5"
 };
-const BUILD_ID = '20261114221544'; // 배포 파일을 만들 때마다 바뀌는 번호예요
+const BUILD_ID = '20261114234339'; // 배포 파일을 만들 때마다 바뀌는 번호예요
 /* 다른 사이트가 이 사이트를 몰래 틀 안에 넣어 클릭을 유도하지 못하게 막아요 (배포 사이트에서만) */
 if(FIREBASE_CONFIG&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch(e){}}
 
@@ -2132,14 +2199,22 @@ function roll(expr){
   });
   return ok?{total,detail:parts.join(' ')}:null;
 }
-function judge(total,target,f){
+/* 난이도: '' 일반(기능치 이하) · 'h' 어려움(½ 이하) · 'x' 극단적(⅕ 이하) */
+const DF_NAME={'':'일반',h:'어려움',x:'극단적',e:'쉬움',ee:'극단적 쉬움'};
+const DF_MARK={'':'',h:'½',x:'⅕',e:'×2',ee:'×5'};
+const DF_TIP={'':'기능치 이하면 성공',h:'기능치의 ½ 이하면 성공',x:'기능치의 ⅕ 이하면 성공',e:'기능치의 2배 이하면 성공',ee:'기능치의 5배 이하면 성공'};
+const DF_ORDER=['ee','e','','h','x'];
+const dfTarget=(target,df)=>df==='x'?Math.floor(target/5):df==='h'?Math.floor(target/2):df==='e'?target*2:df==='ee'?target*5:target;
+const dfCls=df=>df==='x'||df==='h'?'hard'+(df==='x'?' dfx':''):df?'easy'+(df==='ee'?' ee':''):'';
+function judge(total,target,f,df=''){
   if(!target||f.replace(/\s/g,'').toLowerCase()!=='1d100')return {v:'',c:''};
+  const need=dfTarget(target,df);
   if(total===1)return {v:'대성공',c:'crit'};
-  if(total===100||(target<50&&total>=96))return {v:'대실패',c:'fumble'};
-  if(total<=Math.floor(target/5))return {v:'극단적 성공',c:''};
-  if(total<=Math.floor(target/2))return {v:'어려운 성공',c:''};
-  if(total<=target)return {v:'성공',c:''};
-  return {v:'실패',c:'fail'};
+  if(total===100||(need<50&&total>=96))return {v:'대실패',c:'fumble'};
+  const lv=total<=Math.floor(target/5)?3:total<=Math.floor(target/2)?2:total<=Math.max(target,need)?1:0;
+  const req=df==='x'?3:df==='h'?2:1;
+  if(lv<req)return {v:'실패',c:'fail'};
+  return {v:lv===3?'극단적 성공':lv===2?'어려운 성공':'성공',c:''};
 }
 
 /* ---------------- Images ---------------- */
@@ -2840,7 +2915,7 @@ function msgHTML(m,opts={}){
     return `<div class="msg narr ns-check na-${NA[m.na]?m.na:'c'}${cp.san?' san':''}${cp.col?' ck-col':''}${cls}">${edBtn}${del}<span class="ck-badge"${cp.col?` style="--ck:${safeColor(cp.col)}"`:''}><span class="ck-star" aria-hidden="true">✦</span><span class="ck-txt">${fmt(cp.name)} 판정${cp.cond?` <b>${esc(cp.cond)}</b>`:''}</span><span class="ck-star" aria-hidden="true">✦</span></span>${edMark}${img}</div>`}
   if(m.type==='narr')return `<div class="msg narr ns-${NS[m.ns]?m.ns:'line'} na-${NA[m.na]?m.na:'c'}${cls}${isEd?' editing':''}">${edBtn}${del}${img}${isEd?edBox:fmt(m.text)+edMark}</div>`;
   if(m.type==='dice')return `<div class="msg dice-row${cls}" style="--cc:${safeColor(m.color)}">${del}<div class="dice">${avWrap(`<div class="die">${esc(m.total)}</div>`,m.sx,'av-die')}<div class="dice-meta">
-    <div class="dice-top"><b>${esc(m.name)}</b> · ${esc(m.label||'주사위')}${m.target?' (기능치 '+esc(m.target)+')':''}${m.bp?`<span class="bp-tag">${+m.bp>0?'보너스':'패널티'} ${Math.abs(+m.bp)||''}</span>`:''}${m.verdict?`<span class="verdict ${esc(m.vc)}">${esc(m.verdict)}</span>`:''}</div>
+    <div class="dice-top"><b>${esc(m.name)}</b> · ${esc(m.label||'주사위')}${m.target?' (기능치 '+esc(m.target)+')':''}${m.df&&DF_NAME[m.df]&&m.target?`<span class="df-tag ${dfCls(m.df)}">${DF_NAME[m.df]} ≤${dfTarget(+m.target,m.df)}</span>`:''}${m.bp?`<span class="bp-tag">${+m.bp>0?'보너스':'패널티'} ${Math.abs(+m.bp)||''}</span>`:''}${m.verdict?`<span class="verdict ${esc(m.vc)}">${esc(m.verdict)}</span>`:''}</div>
     <div class="dice-f">${esc(m.f)} → ${esc(m.detail)}</div></div></div></div>`;
   let wt='';
   if(m.type==='whisper'){
@@ -2917,6 +2992,13 @@ function rollBP(n){
   return {total,detail:`십의 자리 [${tens.map(t=>t?t*10:'00').join(', ')}] · 일의 자리 ${u}`};
 }
 let bpCur=0,bpPin=lsGet('bt-bp-pin')===true;
+let dfCur='',dfPin=lsGet('bt-df-pin')===true;
+function setDf(v){dfCur=DF_NAME[v]!=null?v:'';const st=$('#dfStep');if(!st)return;
+  st.classList.toggle('on',!!dfCur);st.classList.toggle('hard',dfCur==='h');st.classList.toggle('ext',dfCur==='x');st.classList.toggle('easy',dfCur==='e'||dfCur==='ee');
+  const sm=innerWidth<=860;$('#dfVal').textContent=(sm?'':'🎯 ')+(sm&&dfCur==='ee'?'극쉬움':DF_NAME[dfCur])+(dfCur&&!sm?' '+DF_MARK[dfCur]:'');
+  $('#dfVal').title=`${DF_NAME[dfCur]}: ${DF_TIP[dfCur]} · 눌러서 난이도 고르기`;
+  const mn=$('#dfMenu');if(mn)mn.querySelectorAll('[data-df]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.df===dfCur));
+  $('#dfPin').setAttribute('aria-pressed',dfPin)}
 function setBp(v){bpCur=Math.max(-9,Math.min(9,Math.round(+v||0)));const st=$('#bpStep');if(!st)return;
   st.classList.toggle('on',!!bpCur);st.classList.toggle('pen',bpCur<0);
   const sm=innerWidth<=860;$('#bpVal').textContent=bpCur>0?(sm?`보너스${bpCur}`:`보너스 ${bpCur}`):bpCur<0?(sm?`패널티${-bpCur}`:`패널티 ${-bpCur}`):(sm?'🎲 0':'🎲 보정 없음');$('#bpPin').setAttribute('aria-pressed',bpPin)}
@@ -2924,9 +3006,11 @@ function rollMsg(f,label,target,cid,bp){
   const d100=String(f).replace(/\s/g,'').toLowerCase()==='1d100';
   const n=d100?(bp!=null?bp:bpCur):0;
   const r=n?rollBP(n):roll(f);if(!r){toast('주사위 식을 읽지 못했어요. 예: 2d6+1');return false}
-  const j=judge(r.total,target,f);
-  push({type:'dice',label:label||'',f,total:r.total,detail:r.detail,target:target||null,verdict:j.v,vc:j.c,...(n?{bp:n}:{})},cid);
+  const df=d100&&target?dfCur:'';
+  const j=judge(r.total,target,f,df);
+  push({type:'dice',label:label||'',f,total:r.total,detail:r.detail,target:target||null,verdict:j.v,vc:j.c,...(n?{bp:n}:{}),...(df?{df}:{})},cid);
   if(n&&bp==null&&!bpPin)setBp(0);
+  if(df&&!dfPin)setDf('');
   return {r,j};
 }
 function whTargets(){return R?R.chars.filter(c=>ownerOf(c)!==me.uid):[]}
@@ -3196,11 +3280,59 @@ function pickSpeaker(id){const c=R&&R.chars.find(x=>x.id===id);if(!c||ownerOf(c)
 function cycleSpeaker(d){const l=mine();if(l.length<2)return;const i=l.findIndex(c=>c.id===speakerId);pickSpeaker(l[(i+d+l.length)%l.length].id)}
 function cycleMode(d){const ms=['say','narr','whisper'].filter(m=>m!=='whisper'||whTargets().length);const i=Math.max(0,ms.indexOf(mode));mode=ms[(i+d+ms.length)%ms.length];remember();renderRoom();
   toast({say:'대사',narr:'지문',whisper:'귓속말'}[mode]+' 모드')}
+/* ---------------- 매크로: 명령어를 버튼으로 (이 기기에 저장, 모든 방 또는 이 방에서만) ---------------- */
+const macKey=()=>'bt-macros-'+((me&&me.uid)||'anon');
+function macAll(){const v=lsGet(macKey());return Array.isArray(v)?v.filter(m=>m&&m.id&&typeof m.cmd==='string'):[]}
+function macSave(list){lsSet(macKey(),list.slice(0,40));renderMacros()}
+function macVisible(){return macAll().filter(m=>!m.room||m.room===roomId)}
+let macBusy=false;
+async function runMacro(m){
+  if(macBusy||!R)return;const lines=String(m.cmd||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(!lines.length){toast('명령어가 비어 있어요');return}
+  macBusy=true;$$('#macBar .mac-chip').forEach(b=>b.classList.add('busy'));
+  const ta=$('#msg'),keep=ta.value,keepImg=pendingImg;pendingImg=null;
+  try{for(const l of lines){ta.value=l;await send();if(lines.length>1)await new Promise(r=>setTimeout(r,120))}}
+  finally{ta.value=keep;pendingImg=keepImg;showAttach();autoGrow();macBusy=false;$$('#macBar .mac-chip').forEach(b=>b.classList.remove('busy'));ta.focus()}
+}
+function renderMacros(){
+  const bar=$('#macBar');if(!bar)return;const vis=macVisible();
+  bar.hidden=!vis.length;
+  bar.innerHTML=vis.map((m,i)=>`<button type="button" class="mac-chip" data-mrun="${esc(m.id)}" title="${esc(m.cmd)}${i<9?`\n(Alt+Shift+${i+1})`:''}"><i>⚡</i>${esc(m.name||m.cmd.split('\n')[0])}</button>`).join('')+(vis.length?'<button type="button" class="mac-chip edit" data-medit title="매크로 편집">편집</button>':'');
+  $('#macBtn').setAttribute('aria-pressed',!$('#macPop').hidden);
+  const pop=$('#macPop');if(pop.hidden)return;
+  const all=macAll();let n=0;
+  $('#macList').innerHTML=all.length?all.map(m=>{const show=!m.room||m.room===roomId;if(!show)return '';n++;return `<div class="mac-item" data-mid="${esc(m.id)}">
+    <div class="mac-item-top"><span class="num">${n}</span><input data-mf="name" value="${esc(m.name||'')}" maxlength="16" placeholder="버튼 이름" aria-label="버튼 이름"><button type="button" class="btn sm" data-mrun="${esc(m.id)}" title="지금 실행">▶</button><button type="button" class="ghost" data-mdel="${esc(m.id)}" title="삭제" aria-label="삭제">🗑</button></div>
+    <textarea data-mf="cmd" rows="${Math.min(5,Math.max(1,m.cmd.split('\n').length))}" maxlength="600" aria-label="명령어">${esc(m.cmd)}</textarea>
+    <label class="mac-scope"><input type="checkbox" data-mf="room"${m.room?' checked':''}> 이 방에서만</label></div>`}).join('')||'<p class="mac-empty">이 방에서 쓸 수 있는 매크로가 아직 없어요.</p>':'<p class="mac-empty">아직 매크로가 없어요. 아래에서 추가해 보세요.</p>';
+}
+function openMacPop(btn){const p=$('#macPop');if(!p.hidden){p.hidden=true;renderMacros();return}
+  p.hidden=false;renderMacros();const r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  let left=Math.min(innerWidth-w-12,Math.max(12,r.right-w)),top=r.top-h-8;if(top<12)top=Math.min(innerHeight-h-12,r.bottom+8);
+  p.style.left=left+'px';p.style.top=Math.max(12,top)+'px';setTimeout(()=>{const n=$('#macName');if(n&&!macAll().length)n.focus()},0)}
+$('#macBtn').addEventListener('click',e=>{e.stopPropagation();openMacPop($('#macBtn'))});
+$('#macBar').addEventListener('click',e=>{e.stopPropagation();const r=e.target.closest('[data-mrun]');if(r){const m=macAll().find(x=>x.id===r.dataset.mrun);if(m)runMacro(m);return}
+  if(e.target.closest('[data-medit]'))openMacPop(e.target.closest('[data-medit]'))});
+$('#macPop').addEventListener('click',e=>{e.stopPropagation();
+  if(e.target.closest('[data-macclose]')){$('#macPop').hidden=true;renderMacros();return}
+  const r=e.target.closest('[data-mrun]');if(r){const m=macAll().find(x=>x.id===r.dataset.mrun);if(m)runMacro(m);return}
+  const d=e.target.closest('[data-mdel]');if(d){macSave(macAll().filter(x=>x.id!==d.dataset.mdel));toast('매크로를 지웠어요');return}});
+$('#macPop').addEventListener('input',e=>{const f=e.target.dataset.mf;if(!f||f==='room')return;const it=e.target.closest('[data-mid]');const all=macAll(),m=all.find(x=>x.id===it.dataset.mid);if(!m)return;
+  m[f]=f==='name'?e.target.value.slice(0,16):e.target.value.slice(0,600);lsSet(macKey(),all);
+  const bar=$('#macBar');bar.innerHTML='';renderMacrosBarOnly()});
+$('#macPop').addEventListener('change',e=>{if(e.target.dataset.mf!=='room')return;const it=e.target.closest('[data-mid]');const all=macAll(),m=all.find(x=>x.id===it.dataset.mid);if(!m)return;m.room=e.target.checked?roomId:null;macSave(all)});
+function renderMacrosBarOnly(){const p=$('#macPop'),h=p.hidden;p.hidden=true;renderMacros();p.hidden=h}
+$('#macAdd').addEventListener('submit',e=>{e.preventDefault();const cmd=$('#macCmd').value.trim();if(!cmd){toast('명령어를 적어 주세요');$('#macCmd').focus();return}
+  const name=$('#macName').value.trim()||cmd.split('\n')[0].replace(/^\/\S+\s*/,'').slice(0,16)||'매크로';
+  macSave([...macAll(),{id:uid(),name,cmd,room:$('#macRoom').checked?roomId:null}]);$('#macName').value='';$('#macCmd').value='';$('#macName').focus();toast(`‘${name}’ 매크로를 만들었어요`)});
+$('#macCmd').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('#macAdd').requestSubmit()}});
+document.addEventListener('click',e=>{const p=$('#macPop');if(!p.hidden&&!p.contains(e.target)){p.hidden=true;renderMacros()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#macPop').hidden){$('#macPop').hidden=true;renderMacros()}});
 $('#msg').addEventListener('keydown',e=>{
   if(acKey(e))return;
   if(e.altKey&&!e.ctrlKey&&!e.metaKey&&R&&chTab==='main'){
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();cycleSpeaker(e.key==='ArrowDown'?1:-1);return}
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cycleMode(e.key==='ArrowRight'?1:-1);return}
+    if(e.shiftKey&&/^Digit[1-9]$/.test(e.code)){const m=macVisible()[+e.code.slice(5)-1];if(m){e.preventDefault();runMacro(m)}return}
     if(/^Digit[1-9]$/.test(e.code)){const c=mine()[+e.code.slice(5)-1];if(c){e.preventDefault();pickSpeaker(c.id)}return}
   }
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send()}
@@ -3212,6 +3344,21 @@ $('#bpStep').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(b.dataset.bp)setBp(bpCur+(+b.dataset.bp));else if(b.id==='bpVal')setBp(0);
   else if(b.id==='bpPin'){bpPin=!bpPin;lsSet('bt-bp-pin',bpPin);setBp(bpCur);toast(bpPin?'굴린 뒤에도 보정을 유지해요':'한 번 굴리면 보정이 풀려요')}});
 setBp(0);
+$('#dfStep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='dfVal'){e.stopPropagation();toggleDfMenu();return}
+  else if(b.id==='dfPin'){dfPin=!dfPin;lsSet('bt-df-pin',dfPin);setDf(dfCur);toast(dfPin?'굴린 뒤에도 난이도를 유지해요':'한 번 굴리면 일반 난이도로 돌아가요')}});
+$('#dfStep').addEventListener('contextmenu',e=>{if(!dfCur)return;e.preventDefault();setDf('')});
+/* 난이도 고르기 메뉴 */
+(()=>{const m=document.createElement('div');m.id='dfMenu';m.className='df-menu';m.hidden=true;m.setAttribute('role','menu');
+  m.innerHTML=DF_ORDER.map(k=>`<button type="button" data-df="${k}" class="${dfCls(k)}" role="menuitemradio"><b>${DF_NAME[k]}</b><span>${DF_MARK[k]||'기본'}</span><small>${DF_TIP[k]}</small></button>`).join('');
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-df]');if(!b)return;setDf(b.dataset.df);m.hidden=true;$('#msg').focus()});
+  document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))m.hidden=true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true})})();
+function toggleDfMenu(){const m=$('#dfMenu');if(!m.hidden){m.hidden=true;return}setDf(dfCur);m.hidden=false;
+  const r=$('#dfStep').getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+  m.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left))+'px';m.style.top=(r.top-h-6>8?r.top-h-6:r.bottom+6)+'px'}
+setDf('');
 $('#msg').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();takeImage(f)}});
 const box=$('#box');
 box.addEventListener('dragover',e=>{if([...e.dataTransfer.items].some(i=>i.kind==='file')){e.preventDefault();box.classList.add('drop')}});
@@ -3700,7 +3847,7 @@ const cocAb=(sh,k)=>sh.ab.find(a=>a.k===k);
 const cocRes=(sh,label)=>sh.res.find(r=>r.label===label);
 const cocSk=(sh,label)=>sh.sk.find(s=>s.label===label);
 /* 피해 보너스 · 체구 (근력 + 크기) */
-function cocDB(sh){
+function cocDBBase(sh){
   const s=cocG(sh,'STR')+cocG(sh,'SIZ');
   if(s<65)return {db:'-2',build:-2,sum:s};
   if(s<85)return {db:'-1',build:-1,sum:s};
@@ -3708,6 +3855,21 @@ function cocDB(sh){
   if(s<165)return {db:'+1D4',build:1,sum:s};
   if(s<205)return {db:'+1D6',build:2,sum:s};
   const n=2+Math.floor((s-205)/80);return {db:`+${n}D6`,build:n+1,sum:s};
+}
+/* 추가 피해 보너스: '+1', '+1D4', '-1' 은 자동 값에 더하고, '=1D6' 처럼 = 로 시작하면 그 값으로 바꿔요 */
+const DB_EXPR=/^[+-]?(\d*d\d+|\d+)([+-](\d*d\d+|\d+))*$/i;
+function dbAddOf(sh){const raw=String(sh.dbAdd||'').replace(/\s+/g,'').toUpperCase();if(!raw)return {raw:'',ok:true,set:false,expr:''};
+  const set=raw[0]==='=',e=set?raw.slice(1):raw;return {raw,set,ok:!!e&&DB_EXPR.test(e),expr:e}}
+function cocDB(sh){
+  const B=cocDBBase(sh),A=dbAddOf(sh);
+  if(!A.raw||!A.ok)return {...B,base:B.db,add:A.raw,addOk:A.ok,set:false};
+  let db;
+  if(A.set)db=A.expr;
+  else{const add=/^[+-]/.test(A.expr)?A.expr:'+'+A.expr;db=(B.db==='0'?'':B.db)+add}
+  db=db.replace(/^\+/,'');
+  db=(db==='0'||db==='')?'0':(/^-/.test(db)?db:'+'+db);
+  if(diceMax(db)===0&&!/D/i.test(db))db='0';
+  return {...B,db,base:B.db,add:A.raw,addOk:true,set:A.set};
 }
 /* 이동력: 민첩·근력이 둘 다 크기보다 작으면 7, 둘 다 크면 9, 그 밖에는 8. 나이 보정만큼 빼요 */
 function cocMov(sh){
@@ -3734,7 +3896,12 @@ function diceMax(expr){
 }
 const dbPart=db=>db==='0'?'':db.startsWith('-')?db:'+'+db.replace(/^\+/,'');
 /* 피해 보너스 절반 (던지기 무기용): 1D4→1D2, 1D6→1D3, nD6→nD3, −2→−1 */
-const dbHalf=db=>{if(db==='0')return '0';if(db==='-2')return '-1';if(db==='-1')return '-1';const m=db.match(/^\+?(\d+)D(\d+)$/i);return m?`+${m[1]}D${Math.max(1,Math.floor(+m[2]/2))}`:db};
+const dbHalf=db=>{if(db==='0')return '0';
+  // 항마다 절반: nDm → nD(m/2), 양수는 내림, 음수는 −1까지만 줄여요
+  const out=[];String(db).replace(/([+-]?)(\d*)D(\d+)|([+-]?)(\d+)/gi,(m,s1,n,f,s2,k)=>{
+    if(f!==undefined)out.push((s1||'+')+(n||'1')+'D'+Math.max(1,Math.floor(+f/2)));
+    else{const v=+k,neg=s2==='-',h=neg?Math.max(1,Math.floor(v/2)):Math.floor(v/2);if(h)out.push((neg?'-':'+')+h)}return m});
+  return out.length?out.join(''):'0'};
 /* 피해 식: '1d3 + 피해보너스', '1D6+DB', '1d4+(보너스 수치)' 처럼 적으면 피해 보너스로 바꿔요.
    절반은 '1/2피해보너스', '½DB', '반피해보너스', '피해보너스/2', '피해보너스 절반' 모두 돼요 */
 const DB_TOKEN=/([+-]?)\s*\(?\s*(1\s*\/\s*2|½|반)?\s*(피해\s*보너스|보너스\s*수치|보너스|db)\s*(\/\s*2|의?\s*절반|\s*½)?\s*\)?/gi;
@@ -3811,7 +3978,7 @@ function cocAutoTiles(sh){
   const D=cocDB(sh),M=cocMov(sh);
   const t=(k,label,val,sub,tip)=>`<div class="ab auto" title="${esc(tip)}"><span class="ab-k">${label}<small>${k}</small></span><b class="ab-val">${val}</b><span class="ab-sub">${sub}</span><span class="ab-auto">자동 계산</span></div>`;
   return t('MOV','이동력',M.mov,M.pen?`기본 ${M.base} · 나이 −${M.pen}`:'민첩·근력·크기','민첩과 근력이 둘 다 크기보다 작으면 7, 둘 다 크면 9, 그 밖에는 8이에요. 나이 보정이 있으면 그만큼 빼요.')
-    +t('DB','피해 보너스',D.db==='0'?'없음':esc(D.db),`근력+크기 ${D.sum}`,'근력과 크기의 합으로 정해져요.')
+    +(x=>D.add&&D.addOk?x.replace('<span class="ab-auto">자동 계산</span>','<span class="ab-auto">보정됨</span>'):x)(t('DB','피해 보너스',D.db==='0'?'없음':esc(D.db),D.add&&D.addOk?(D.set?'직접 지정':`자동 ${D.base==='0'?'없음':esc(D.base)} · 추가 ${esc(D.add)}`):`근력+크기 ${D.sum}`,'근력과 크기의 합으로 정해져요. 전투 탭에서 추가 피해 보너스를 적을 수 있어요.'))
     +t('BLD','체구',(D.build>0?'+':'')+D.build,`근력+크기 ${D.sum}`,'근력과 크기의 합으로 정해져요.');
 }
 /* 이성 (능력치 탭): 현재 / 최대 / 시작, 광기 체크, 판정, 광기의 발작 */
@@ -3852,7 +4019,8 @@ function combatTabHTML(c,sh,ro){
   const sl=sh.sanl||{s:'0',f:'1D6'},ck=allSk(sh).filter(s=>s.ck);
   return `${lastHTML(c,sh,ro)}<section><div class="sh-h"><h3>전투 수치</h3><span class="sh-sum">근력 + 크기 = ${D.sum}</span></div>
     <div class="cb-grid">
-      <div class="cb"><span>피해 보너스</span><b>${D.db==='0'?'없음':esc(D.db)}</b></div>
+      <div class="cb cb-db"><span>피해 보너스</span><b class="${D.db.length>5?'long':''}">${D.db==='0'?'없음':esc(D.db)}</b>${D.add?`<small>${D.addOk?(D.set?`직접 지정 · 자동 ${D.base==='0'?'없음':esc(D.base)}`:`자동 ${D.base==='0'?'없음':esc(D.base)} · 추가 ${esc(D.add)}`):'<em class="db-bad">추가 값을 읽지 못했어요</em>'}</small>`:''}
+        ${ro?'':`<input class="db-add" data-f="dbadd" value="${esc(sh.dbAdd||'')}" maxlength="20" placeholder="추가 +1 · +1D4" title="자동 피해 보너스에 더할 값이에요. +1, +1D4, -1 처럼 적어요. =1D6 처럼 = 로 시작하면 자동 값 대신 그 값을 써요." aria-label="추가 피해 보너스">`}</div>
       <div class="cb"><span>체구</span><b>${D.build>0?'+':''}${D.build}</b></div>
       <div class="cb"><span>이동력</span><b>${M.mov}</b>${M.pen?`<small>나이 −${M.pen}</small>`:''}</div>
       <div class="cb"><span>회피</span><b>${dodge?esc(dodge.v):'—'}</b>${dodge?`<small>${Math.floor((+dodge.v||0)/2)} · ${Math.floor((+dodge.v||0)/5)}</small>${ro?'':`<button class="rollb ed" data-sroll="sk:${esc(dodge.id)}">🎲 회피</button>`}`:''}</div>
@@ -3872,10 +4040,11 @@ function combatTabHTML(c,sh,ro){
 }
 /* 굴려서 로그에 올리기 (고장 판정 포함) */
 function cocCheck(label,target,cid,opt={}){
-  const n=opt.noBp?0:bpCur,r=n?rollBP(n):roll('1d100');let j=judge(r.total,target,'1d100');
+  const n=opt.noBp?0:bpCur,r=n?rollBP(n):roll('1d100'),df=opt.noDf||!target?'':dfCur;let j=judge(r.total,target,'1d100',df);
   if(opt.mal&&r.total>=opt.mal)j={v:'고장',c:'fumble'};
-  push({type:'dice',label,f:'1d100',total:r.total,detail:r.detail+(opt.note||''),target:target||null,verdict:j.v,vc:j.c,...(n?{bp:n}:{})},cid);
+  push({type:'dice',label,f:'1d100',total:r.total,detail:r.detail+(opt.note||''),target:target||null,verdict:j.v,vc:j.c,...(n?{bp:n}:{}),...(df?{df}:{})},cid);
   if(n&&!bpPin)setBp(0);
+  if(df&&!dfPin)setDf('');
   return {r,j};
 }
 const okJ=j=>j&&j.c!=='fail'&&j.c!=='fumble'&&!!j.v;
@@ -3986,6 +4155,7 @@ const NS_KO={'기본':'line','줄':'line','줄없음':'plain','상자':'box','�
 const NS={line:1,plain:1,box:1,accent:1,serif:1,quiet:1,chapter:1,check:1},NA={l:1,c:1,r:1},TPLS={chat:1,coco:1,table:1};
 let naCur='c',nsCur='line',shows=[],showsInit=false,tracks=[],bgmKey='';
 function renderRoomExtras(){
+  renderMacros();
   if(!R)return;
   const tpl=TPLS[R.tpl]?R.tpl:'chat',log=$('#log'),gm=isGM();
   log.classList.remove('tpl-chat','tpl-coco','tpl-table');log.classList.add('tpl-'+tpl);
@@ -4520,6 +4690,7 @@ onSheet('input',e=>{
   else if(k==='pfm'){const t=sh.pf[+id];if(t)t.m=v.trim()===''?null:Math.max(0,toNum(v))}
   else if(k==='wp'){const j=id.indexOf(':'),wid=id.slice(0,j),fk=id.slice(j+1),x=(sh.wp||[]).find(z=>z.id===wid);if(x&&['name','dmg','rng','att','ammo','mal'].includes(fk)){x[fk]=fk==='mal'?(v.trim()===''?'':String(Math.max(0,Math.min(100,toNum(v))))):v.slice(0,40);const pv=SE.querySelector(`[data-wpprev="${CSS.escape(wid)}"]`);if(pv)pv.textContent=wpPrev(x,sh)}}
   else if(k==='mind')sh.mind=v.slice(0,60);
+  else if(k==='dbadd'){sh.dbAdd=v.slice(0,20);(sh.wp||[]).forEach(x=>{const pv=SE.querySelector(`[data-wpprev="${CSS.escape(x.id)}"]`);if(pv)pv.textContent=wpPrev(x,sh)})}
   else if(k==='spl'||k==='spv'||k==='spb'){const x=(sh.sp||[]).find(z=>z.id===id);if(!x)return;if(k==='spl')x.label=v.slice(0,20);else x[k==='spv'?'v':'b']=toNum(v);
     const sm=SE.querySelector('[data-sum="sp"]');if(sm){const S=spSum(sh);sm.innerHTML=`특별 포인트 <b class="${S.pool&&S.used>S.pool?'over':''}">${S.used}</b> / ${S.pool||'—'}`}
     const row=e.target.closest('.sp-row');if(row){const sub=row.querySelector('.sk-sub');if(sub)sub.textContent=skSub(c.sheetKind,sh,x)}}
@@ -4637,7 +4808,7 @@ function plainLog(){
     const c=R.chars.find(x=>x.id===m.cid),name=c?c.name:m.name;
     const stx=stOn()&&Array.isArray(m.sx)?m.sx.filter(k=>ST_BADGE[k]).map(k=>`[${ST_BADGE[k][0]}]`).join(''):'';
     if(m.type==='res')return `▸ ${name} ${m.label} ${m.from} → ${m.to}${m.max!=null?' / '+m.max:''} (${(m.to-m.from)>0?'+':''}${m.to-m.from})${m.note?' · '+m.note:''}`;
-    if(m.type==='dice')return `🎲 ${name}${stx} · ${m.label||'주사위'} ${m.f}${m.target?' (≤'+m.target+')':''}${m.bp?(m.bp>0?' 보너스 ':' 패널티 ')+Math.abs(m.bp):''} → ${m.total}${m.verdict?' '+m.verdict:''}`;
+    if(m.type==='dice')return `🎲 ${name}${stx} · ${m.label||'주사위'} ${m.f}${m.target?' (≤'+m.target+')':''}${m.df&&DF_NAME[m.df]&&m.target?' '+DF_NAME[m.df]+' ≤'+dfTarget(+m.target,m.df):''}${m.bp?(m.bp>0?' 보너스 ':' 패널티 ')+Math.abs(m.bp):''} → ${m.total}${m.verdict?' '+m.verdict:''}`;
     const img=m.img?' [이미지]':'';
     if(m.type==='narr'&&m.ns==='check')return `✦ ${plain(checkLabel(m.text))} ✦${img}`;
     if(m.type==='narr')return `— ${plain(m.text)}${img}`;
@@ -4813,7 +4984,7 @@ function inlineLog(withStyle){
       // 판정 배지 색은 사이트와 같아요: 성공=테마색, 실패=흰 바탕 회색, 대성공=금색, 대실패=빨강
       const vst={fail:`background:#ffffff;color:${EXC.muted};border:1px solid ${EXC.line};`,crit:'background:#a8771c;color:#ffffff;',fumble:'background:#c4466a;color:#ffffff;'}[m.vc]||`background:${EXC.soft};color:${EXC.accent};`;
       const v=m.verdict?`<span style="display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;${vst}">${esc(m.verdict)}</span>`:'';
-      const bp=m.bp?`<span style="display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;background:#f6ecd6;color:#a8771c">${+m.bp>0?'보너스':'패널티'} ${Math.abs(+m.bp)}</span>`:'';
+      const bp=(m.df&&DF_NAME[m.df]&&m.target?`<span style="display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;${m.df==='x'?'background:#f9e3ea;color:#c4466a':m.df==='e'||m.df==='ee'?'background:#e3f3e8;color:#1d6b3a':`background:${EXC.soft};color:${EXC.accent}`}">${DF_NAME[m.df]} ≤${dfTarget(+m.target,m.df)}</span>`:'')+(m.bp?`<span style="display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;background:#f6ecd6;color:#a8771c">${+m.bp>0?'보너스':'패널티'} ${Math.abs(+m.bp)}</span>`:'');
       const left=tpl==='coco',dz=left?36:46;
       const wrap=left?`text-align:left;margin:0;padding:10px 4px 10px 62px;${lines?`border-bottom:1px solid ${EXC.line};`:''}`:tpl==='table'?'text-align:center;margin:0;padding:12px 0;':'text-align:center;margin:14px 0;';
       out+=`${tpl==='table'?sepLine:''}<div style="${wrap}"><table style="display:inline-table;border-collapse:separate;border:1px solid ${EXC.line};${left?`border-left:3px solid ${col};border-radius:6px 12px 12px 6px;`:'border-radius:12px;'}background:${EXC.sunk};text-align:left;margin:0"><tr>

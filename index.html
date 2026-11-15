@@ -1063,6 +1063,15 @@ html.yt-show #ytHolder iframe{display:block;width:336px;height:189px}
 .gal-item:hover{border-color:var(--accent)}
 .gal-item .x{position:absolute;top:4px;right:4px;opacity:1;background:var(--sheet);border-radius:50%}
 .gal-item .x.armed{width:auto;padding:0 8px;border-radius:999px;font-size:11px;background:var(--rose-soft);color:var(--rose)}
+.gal-item.draft{border-style:dashed;border-color:var(--accent)}
+.gal-item.draft img{filter:saturate(.75)}
+.gal-item .draft-pub{border:0;border-top:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:5px 0;cursor:pointer}
+.gal-item .draft-pub:hover{background:var(--accent);color:#fff}
+.gal-sec{font-size:12.5px;font-weight:700;color:var(--ink);margin:12px 0 6px}
+.gal-sec small{font-weight:500;color:var(--muted);margin-left:4px}
+.show-priv{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);flex-basis:100%}
+.show-priv input{accent-color:var(--accent);margin:0}
+.draft-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-bottom:8px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:12.5px;color:var(--accent);font-weight:600}
 .show-form{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border:1px dashed var(--accent);background:var(--accent-soft);border-radius:10px}
 .show-form input[type=text],.bgm-add input{flex:1;min-width:120px;border:1px solid var(--line);background:var(--sheet);border-radius:8px;padding:6px 10px;font-size:13.5px;color:var(--ink)}
 .bgm-now{padding:10px 12px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
@@ -1691,7 +1700,7 @@ const FIREBASE_CONFIG = {
   appId: "1:408083328859:web:3856e1b16e84eff45a747e",
   measurementId: "G-KHGVNGNGN5"
 };
-const BUILD_ID = '20261115024916'; // 배포 파일을 만들 때마다 바뀌는 번호예요
+const BUILD_ID = '20261115133011'; // 배포 파일을 만들 때마다 바뀌는 번호예요
 /* 다른 사이트가 이 사이트를 몰래 틀 안에 넣어 클릭을 유도하지 못하게 막아요 (배포 사이트에서만) */
 if(FIREBASE_CONFIG&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch(e){}}
 
@@ -1863,6 +1872,11 @@ function makeLocal(){
     watchShows:(id,cb)=>sub(()=>{if(isMember(db.rooms[id]))cb((db.shows[id]||[]).map(clone))}),
     async addShow(id,v){if(db.rooms[id].ownerUid!==me.uid)throw new AppError('permission-denied');const l=db.shows[id]||(db.shows[id]=[]);l.push({id:'s'+uid(),...v,uid:me.uid,ct:now()});if(!write()){l.pop();throw new AppError('quota')}emit()},
     async deleteShow(id,sid){if(db.rooms[id].ownerUid!==me.uid)throw new AppError('permission-denied');db.shows[id]=(db.shows[id]||[]).filter(x=>x.id!==sid);write();emit()},
+    watchDrafts:(id,cb)=>sub(()=>{if(db.rooms[id]&&db.rooms[id].ownerUid===me.uid)cb(((db.drafts||{})[id]||[]).map(clone))}),
+    async addDraft(id,v){if(db.rooms[id].ownerUid!==me.uid)throw new AppError('permission-denied');db.drafts=db.drafts||{};const l=db.drafts[id]||(db.drafts[id]=[]);const it={id:'d'+uid(),...v,uid:me.uid,ct:now()};l.push(it);if(!write()){l.pop();throw new AppError('quota')}emit()},
+    async deleteDraft(id,did){if(db.rooms[id].ownerUid!==me.uid)throw new AppError('permission-denied');if(db.drafts&&db.drafts[id])db.drafts[id]=db.drafts[id].filter(x=>x.id!==did);write();emit()},
+    async publishDraft(id,d){if(db.rooms[id].ownerUid!==me.uid)throw new AppError('permission-denied');const l=db.shows[id]||(db.shows[id]=[]);l.push({id:'s'+uid(),img:d.img,title:d.title||'',uid:me.uid,ct:now()});
+      if(db.drafts&&db.drafts[id])db.drafts[id]=db.drafts[id].filter(x=>x.id!==d.id);if(!write())throw new AppError('quota');emit()},
     watchTracks:(id,cb)=>sub(()=>{if(isMember(db.rooms[id]))cb(Object.values(db.tracks[id]||{}).map(clone))}),
     async addTrack(id,t,b64){if(db.rooms[id].ownerUid!==me.uid)throw new AppError('permission-denied');const tid='t'+uid();if(b64)localBlobs[tid]=b64ToUrl(b64,t.mime);(db.tracks[id]||(db.tracks[id]={}))[tid]={...t,id:tid,ct:now()};write();emit();return tid},
     async updateTrack(id,tid,p){const t=(db.tracks[id]||{})[tid];if(t){Object.assign(t,p);write();emit()}},
@@ -1888,7 +1902,7 @@ function makeLocal(){
     async deleteMessage(id,mid,isW){
       if(isW){db.whispers[id]=(db.whispers[id]||[]).filter(w=>w.id!==mid);write();emit();return}
       db.messages[id]=(db.messages[id]||[]).filter(m=>m.id!==mid);if(db.rooms[id])db.rooms[id].msgCount=db.messages[id].length;write();emit()},
-    async deleteRoom(id){const r=db.rooms[id];if(r&&r.code)delete db.codes[r.code];delete db.rooms[id];delete db.messages[id];delete db.chars[id];delete db.whispers[id];delete db.secrets[id];delete db.shows[id];delete db.tracks[id];delete db.ooc[id];if(db.avatars)delete db.avatars[id];write();emit()},
+    async deleteRoom(id){const r=db.rooms[id];if(r&&r.code)delete db.codes[r.code];delete db.rooms[id];delete db.messages[id];delete db.chars[id];delete db.whispers[id];delete db.secrets[id];delete db.shows[id];if(db.drafts)delete db.drafts[id];delete db.tracks[id];delete db.ooc[id];if(db.avatars)delete db.avatars[id];write();emit()},
     hasRooms:u=>Object.values(db.rooms).some(r=>(r.members||[]).includes(u))
   };
 }
@@ -2072,6 +2086,10 @@ async function makeFirebase(cfg){
     watchShows:(id,cb)=>fs.onSnapshot(fs.collection(db,'rooms',id,'shows'),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{if(e.code!=='permission-denied')fail(e)}),
     addShow:(id,v)=>fs.addDoc(fs.collection(db,'rooms',id,'shows'),{...v,uid:me.uid,ct:now()}),
     deleteShow:(id,sid)=>fs.deleteDoc(fs.doc(db,'rooms',id,'shows',sid)),
+    watchDrafts:(id,cb)=>fs.onSnapshot(fs.collection(db,'rooms',id,'showDrafts'),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{}),
+    addDraft:(id,v)=>fs.addDoc(fs.collection(db,'rooms',id,'showDrafts'),{...v,uid:me.uid,ct:now()}),
+    deleteDraft:(id,did)=>fs.deleteDoc(fs.doc(db,'rooms',id,'showDrafts',did)),
+    publishDraft:async(id,d)=>{const b=fs.writeBatch(db);b.set(fs.doc(fs.collection(db,'rooms',id,'shows')),{img:d.img,title:d.title||'',uid:me.uid,ct:now()});b.delete(fs.doc(db,'rooms',id,'showDrafts',d.id));await b.commit()},
     watchTracks:(id,cb)=>fs.onSnapshot(fs.collection(db,'rooms',id,'tracks'),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{if(e.code!=='permission-denied')fail(e)}),
     async addTrack(id,t,b64,onProg){
       const ref=fs.doc(fs.collection(db,'rooms',id,'tracks'));
@@ -2111,6 +2129,7 @@ async function makeFirebase(cfg){
       const ws=await fs.getDocs(fs.query(fs.collection(db,'rooms',id,'whispers'),fs.where('visible','array-contains',me.uid)));
       const ss=await fs.getDocs(fs.collection(db,'rooms',id,'secrets')).catch(()=>({docs:[]}));
       const shs=await fs.getDocs(fs.collection(db,'rooms',id,'shows')).catch(()=>({docs:[]}));
+      const sds=await fs.getDocs(fs.collection(db,'rooms',id,'showDrafts')).catch(()=>({docs:[]}));
       const trs=await fs.getDocs(fs.collection(db,'rooms',id,'tracks')).catch(()=>({docs:[]}));
       const hcs=await fs.getDocs(fs.collection(db,'rooms',id,'hiddenChars')).catch(()=>({docs:[]}));
       const ocs=await fs.getDocs(fs.collection(db,'rooms',id,'ooc')).catch(()=>({docs:[]}));
@@ -2118,7 +2137,7 @@ async function makeFirebase(cfg){
       const tys=await fs.getDocs(fs.collection(db,'rooms',id,'typing')).catch(()=>({docs:[]}));
       for(const t of trs.docs){const cs=await fs.getDocs(fs.collection(t.ref,'chunks')).catch(()=>({docs:[]}));for(const c of cs.docs)await fs.deleteDoc(c.ref).catch(()=>{})}
       let b=fs.writeBatch(db),n=0;
-      for(const d of [...s.docs,...ss.docs,...shs.docs,...trs.docs,...hcs.docs,...ocs.docs,...avs.docs,...tys.docs,...cs.docs,...ws.docs]){b.delete(d.ref);if(++n%400===0){await b.commit();b=fs.writeBatch(db)}}
+      for(const d of [...s.docs,...ss.docs,...shs.docs,...sds.docs,...trs.docs,...hcs.docs,...ocs.docs,...avs.docs,...tys.docs,...cs.docs,...ws.docs]){b.delete(d.ref);if(++n%400===0){await b.commit();b=fs.writeBatch(db)}}
       if(code)b.delete(fs.doc(db,'codes',code));
       if(room.exists()&&room.data().ownerUid===me.uid){const u=await fs.getDoc(fs.doc(db,'users',me.uid)).catch(()=>null);
         if(u&&u.exists()&&(u.data().roomCount||0)>0)b.update(fs.doc(db,'users',me.uid),{roomCount:fs.increment(-1),lastRoom:id})}
@@ -2772,6 +2791,7 @@ function openRoom(id){
   unsubRoom.push(B.watchWhispers(id,list=>{MW=list;merge()}));
   shows=[];showsInit=false;tracks=[];bgmKey='';nsCur=lsGet('bt-ns-'+id)||'line';naCur=lsGet('bt-na-'+id)||'c';
   unsubRoom.push(B.watchShows(id,onShows));
+  drafts=[];if(B.watchDrafts)unsubRoom.push(B.watchDrafts(id,onDrafts));
   OOC=[];oocInit=false;oocSeen=0;setCh('main');
   unsubRoom.push(B.watchOoc(id,onOoc));
   unsubRoom.push(B.watchTyping(id,onTyping));
@@ -3544,8 +3564,15 @@ function skSub(kind,sh,s){
   if(kind==='dnd')return `1d20${sgn(v)}`;
   return abSub(kind,sh,s);
 }
+/* 회피 수동 조정: '+10' / '-5' 는 기능치에 더하고, '60' 이나 '=60' 은 그 값으로 바꿔요 */
+function dodgeOf(sh){const x=cocSk(sh,'회피'),base=x?(+x.v||0):0,raw=String(sh.dodgeAdj||'').replace(/\s+/g,'');
+  if(!x)return null;if(!raw)return {x,base,v:base,raw:'',ok:true};
+  let m=raw.match(/^([+-])(\d{1,3})$/);if(m)return {x,base,v:Math.max(0,base+(m[1]==='-'?-1:1)*+m[2]),raw,ok:true,set:false};
+  m=raw.match(/^=?(\d{1,3})$/);if(m)return {x,base,v:+m[1],raw,ok:true,set:true};
+  return {x,base,v:base,raw,ok:false}}
 function rollSpec(kind,sh,item,isAb){
-  const v=+item.v||0,label=item.label||item.k||'판정';
+  let v=+item.v||0,label=item.label||item.k||'판정';
+  if(kind==='coc'&&!isAb&&item.label==='회피'&&(sh.sk||[]).includes(item)){const D=dodgeOf(sh);if(D&&D.raw&&D.ok){v=D.v;label+=D.set?' (직접 지정)':` (${D.raw})`}}
   if(kind==='coc')return {f:'1d100',target:v||null,label};
   if(kind==='dnd')return isAb?{f:'1d20'+sgn(dndMod(v)),label:label+' 판정'}:{f:'1d20'+sgn(v),label};
   const r=sh.rule||'d100';
@@ -4007,7 +4034,7 @@ function sanHTML(sh,ro){
     <p class="sheet-foot">최대 이성은 99에서 크툴루 신화 기능치를 뺀 값이에요. 한 번에 5 이상 잃으면 일시적 광기, 하루에 이성의 1/5 이상 잃으면 장기적 광기를 알려 드려요.</p></section>`;
 }
 function combatTabHTML(c,sh,ro){
-  const D=cocDB(sh),M=cocMov(sh),dodge=cocSk(sh,'회피'),hp=cocRes(sh,'체력'),san=cocRes(sh,'이성'),st=sh.st||{};
+  const D=cocDB(sh),M=cocMov(sh),dodge=cocSk(sh,'회피'),DG=dodgeOf(sh),hp=cocRes(sh,'체력'),san=cocRes(sh,'이성'),st=sh.st||{};
   const skOpts=sel=>{const cur=wpSk(sh,sel);
     const a=sh.sk.map(s=>`<option value="${esc(s.label)}"${cur===s?' selected':''}>${esc(s.label)} ${esc(s.v)}</option>`).join('');
     const sp=(sh.sp||[]).map(s=>`<option value="sp:${esc(s.id)}"${cur===s?' selected':''}>✦ ${esc(s.label)} ${esc(s.v)}</option>`).join('');
@@ -4034,7 +4061,7 @@ function combatTabHTML(c,sh,ro){
         ${ro?'':`<input class="db-add" data-f="dbadd" value="${esc(sh.dbAdd||'')}" maxlength="20" placeholder="추가 +1 · +1D4" title="자동 피해 보너스에 더할 값이에요. +1, +1D4, -1 처럼 적어요. =1D6 처럼 = 로 시작하면 자동 값 대신 그 값을 써요." aria-label="추가 피해 보너스">`}</div>
       <div class="cb"><span>체구</span><b>${D.build>0?'+':''}${D.build}</b></div>
       <div class="cb"><span>이동력</span><b>${M.mov}</b>${M.pen?`<small>나이 −${M.pen}</small>`:''}</div>
-      <div class="cb"><span>회피</span><b>${dodge?esc(dodge.v):'—'}</b>${dodge?`<small>${Math.floor((+dodge.v||0)/2)} · ${Math.floor((+dodge.v||0)/5)}</small>${ro?'':`<button class="rollb ed" data-sroll="sk:${esc(dodge.id)}">🎲 회피</button>`}`:''}</div>
+      <div class="cb cb-db"><span>회피</span><b>${DG?esc(DG.v):'—'}</b>${DG?`<small>${Math.floor(DG.v/2)} · ${Math.floor(DG.v/5)}${DG.raw?(DG.ok?` · ${DG.set?'직접 지정':'기능치 '+DG.base+' '+esc(DG.raw)}`:''):''}</small>${DG.raw&&!DG.ok?'<small><em class="db-bad">조정 값을 읽지 못했어요</em></small>':''}${ro?'':`<button class="rollb ed" data-sroll="sk:${esc(DG.x.id)}">🎲 회피</button><input class="db-add" data-f="dodgeadj" value="${esc(sh.dodgeAdj||'')}" maxlength="6" placeholder="조정 +10 · 60" title="+10, -5 처럼 적으면 회피 기능치에 더하고, 60 처럼 숫자만 적으면 그 값으로 바꿔요. 비우면 원래대로 돌아가요." aria-label="회피 수동 조정">`}`:''}</div>
     </div></section>
   <section><div class="sh-h"><h3>체력과 상태</h3>${hp?`<span class="sh-sum">중상 기준: 한 번에 ${Math.ceil((+hp.max||0)/2)} 이상</span>`:''}</div>
     ${hp?`<div class="res" style="--resc:${safeColor(hp.color||'#c94a6b')}"><span class="res-k">체력</span><div class="res-bar"><i style="width:${Math.max(0,Math.min(100,(+hp.cur||0)/(+hp.max||1)*100))}%"></i></div><span class="res-num"><b class="hp-now">${esc(hp.cur)}</b>/${esc(hp.max)}</span></div>`:''}
@@ -4166,7 +4193,7 @@ function cocClick(c,sh,d,b){
 const NS_KO={'기본':'line','줄':'line','줄없음':'plain','상자':'box','박스':'box','강조':'accent','명조':'serif','속삭임':'quiet','작게':'quiet','캡슐':'chapter','판정':'check'},
   NA_KO={'왼쪽':'l','좌':'l','가운데':'c','중앙':'c','오른쪽':'r','우':'r'};
 const NS={line:1,plain:1,box:1,accent:1,serif:1,quiet:1,chapter:1,check:1},NA={l:1,c:1,r:1},TPLS={chat:1,coco:1,table:1};
-let naCur='c',nsCur='line',shows=[],showsInit=false,tracks=[],bgmKey='';
+let naCur='c',nsCur='line',shows=[],drafts=[],showsInit=false,tracks=[],bgmKey='';
 function renderRoomExtras(){
   renderMacros();
   if(!R)return;
@@ -4244,6 +4271,16 @@ function onShows(list){
   $$('#sheets .sheet[data-show]').forEach(el=>{if(!list.some(x=>x.id===el.dataset.show))el.remove()});
   renderGallery();
 }
+/* 비공개 이미지: 방장만 보이다가 '공개하기'를 누르면 새로 띄운 것처럼 모두에게 창으로 열려요 */
+let draftArm=null,showPriv=false;
+function onDrafts(list){drafts=list.filter(x=>x&&x.id&&typeof x.img==='string').sort((a,b)=>(a.ct||0)-(b.ct||0));
+  $$('#sheets .sheet[data-draft]').forEach(el=>{if(!drafts.some(x=>x.id===el.dataset.draft))el.remove()});renderGallery()}
+function openDraft(did){const x=drafts.find(v=>v.id===did);if(!x)return;
+  const {el,isNew}=fwin('draft-'+did,'bt-win-show','비공개 이미지');el.dataset.draft=did;
+  el.innerHTML=winHead(x.title||'이미지','🔒 비공개 · 아직 나만 볼 수 있어요')+`<div class="sheet-body fwin-body"><div class="draft-bar"><span>🔒 참가자에게는 아직 보이지 않아요</span><button class="btn primary sm" data-draftpub="${esc(x.id)}">모두에게 공개</button></div><img class="show-img" src="${safeImg(x.img)}" alt="${esc(x.title||'이미지')}"></div>`;
+  if(isNew)finishWin(el,520,520)}
+async function publishDraft(did){const d=drafts.find(x=>x.id===did);if(!d||!isGM())return;
+  try{await B.publishDraft(roomId,d);toast('이미지를 공개했어요')}catch(e){toast('공개하지 못했어요. 잠시 뒤 다시 해 주세요')}}
 function openShow(sid){
   const x=shows.find(v=>v.id===sid);if(!x)return;
   const {el,isNew}=fwin('show-'+sid,'bt-win-show','방장이 띄운 이미지');el.dataset.show=sid;
@@ -4255,8 +4292,10 @@ function renderGallery(){
   const el=$('#sheets .sheet[data-win="gallery"]');if(!el||!R)return;
   const gm=isGM(),ti=el.querySelector('#showTitle'),keep=ti?ti.value:'';
   const items=[...shows].reverse().map(x=>`<div class="gal-item" data-showopen="${esc(x.id)}" role="button" tabindex="0"><img src="${safeImg(x.img)}" alt="" loading="lazy"><span>${esc(x.title||'제목 없음')}</span>${gm?`<button class="x${showArm===x.id?' armed':''}" data-showdel="${esc(x.id)}" aria-label="이미지 삭제">${showArm===x.id?'삭제':'×'}</button>`:''}</div>`).join('');
+  const dItems=gm?[...drafts].reverse().map(x=>`<div class="gal-item draft" data-draftopen="${esc(x.id)}" role="button" tabindex="0"><img src="${safeImg(x.img)}" alt="" loading="lazy"><span>🔒 ${esc(x.title||'제목 없음')}</span><button class="x${draftArm===x.id?' armed':''}" data-draftdel="${esc(x.id)}" aria-label="지우기" title="지우기">${draftArm===x.id?'정말?':'✕'}</button><button class="draft-pub" data-draftpub="${esc(x.id)}" title="참가자 모두에게 창으로 띄워요">공개하기</button></div>`).join(''):'';
   el.innerHTML=winHead('이미지 모아보기',gm?'띄운 이미지는 참가자 모두에게 바로 열려요':'방장이 띄운 이미지를 다시 볼 수 있어요')+
-    `<div class="sheet-body fwin-body">${gm?`<div class="show-form"><input type="text" id="showTitle" maxlength="60" placeholder="제목 (선택)"><button class="btn primary sm" data-showpick>+ 이미지 띄우기</button></div>`:''}
+    `<div class="sheet-body fwin-body">${gm?`<div class="show-form"><input type="text" id="showTitle" maxlength="60" placeholder="제목 (선택)"><button class="btn primary sm" data-showpick>${showPriv?'+ 비공개로 올리기':'+ 이미지 띄우기'}</button><label class="show-priv" title="켜 두면 나만 볼 수 있게 올려 두고, 나중에 ‘공개하기’로 모두에게 띄울 수 있어요"><input type="checkbox" data-showpriv${showPriv?' checked':''}> 🔒 비공개로 올리기</label></div>`:''}
+    ${gm&&drafts.length?`<div class="gal-sec">🔒 비공개 <small>나만 보여요 · ‘공개하기’를 누르면 모두에게 창으로 열려요</small></div><div class="gal-grid">${dItems}</div><div class="gal-sec">공개된 이미지</div>`:''}
     ${shows.length?`<div class="gal-grid">${items}</div>`:'<p class="hint" style="margin:0">아직 띄운 이미지가 없어요.</p>'}</div>`;
   const t2=el.querySelector('#showTitle');if(t2)t2.value=keep;
 }
@@ -4267,7 +4306,9 @@ showFile.onchange=async()=>{
   let img=null;try{img=await compress(f,1600,650000)}catch(e){}
   if(!img){toast('이미지를 읽지 못했어요. 다른 파일을 골라 주세요');return}
   const ti=$('#showTitle'),title=(ti?ti.value:'').trim().slice(0,60);
-  try{await B.addShow(roomId,{img,title});if(ti)ti.value='';toast('이미지를 띄웠어요')}catch(e){toast('띄우지 못했어요. 잠시 뒤 다시 해 주세요')}
+  const back=()=>{const t=$('#showTitle');if(t&&!t.value)t.value=title};if(ti)ti.value='';
+  if(showPriv){try{await B.addDraft(roomId,{img,title});toast('비공개로 올렸어요. 나중에 ‘공개하기’를 눌러 주세요')}catch(e){back();toast('올리지 못했어요. 잠시 뒤 다시 해 주세요')}return}
+  try{await B.addShow(roomId,{img,title});toast('이미지를 띄웠어요')}catch(e){back();toast('띄우지 못했어요. 잠시 뒤 다시 해 주세요')}
 };
 $('#galBtn').onclick=()=>{if(R&&!toggleOff('gallery'))openGallery()};
 
@@ -4515,6 +4556,13 @@ sheetsBox.addEventListener('click',async e=>{
   if(sd){e.stopPropagation();if(!isGM())return;const id=sd.dataset.showdel;
     if(showArm!==id){showArm=id;renderGallery();setTimeout(()=>{if(showArm===id){showArm=null;renderGallery()}},3000);return}
     showArm=null;try{await B.deleteShow(roomId,id);toast('이미지를 지웠어요')}catch(err){toast('지우지 못했어요')}return}
+  const dp=t.closest('[data-draftpub]');if(dp){e.stopPropagation();publishDraft(dp.dataset.draftpub);return}
+  const dd=t.closest('[data-draftdel]');
+  if(dd){e.stopPropagation();if(!isGM())return;const id=dd.dataset.draftdel;
+    if(draftArm!==id){draftArm=id;renderGallery();setTimeout(()=>{if(draftArm===id){draftArm=null;renderGallery()}},3000);return}
+    draftArm=null;try{await B.deleteDraft(roomId,id);toast('이미지를 지웠어요')}catch(err){toast('지우지 못했어요')}return}
+  const dop=t.closest('[data-draftopen]');if(dop){openDraft(dop.dataset.draftopen);return}
+  if(t.matches('[data-showpriv]')){showPriv=t.checked;renderGallery();return}
   const so=t.closest('[data-showopen]');if(so){openShow(so.dataset.showopen);return}
   if(t.closest('[data-showpick]')){showFile.click();return}
   const si=t.closest('img.show-img');if(si){$('#lightboxImg').src=si.src;$('#lightbox').hidden=false;return}
@@ -4541,7 +4589,7 @@ sheetsBox.addEventListener('click',async e=>{
     bgmArm=null;if(R.bgm&&R.bgm.tid===id)setBgm(null);
     try{await B.deleteTrack(roomId,id);if(trackCache[id]){URL.revokeObjectURL(trackCache[id]);delete trackCache[id]}toast('곡을 지웠어요')}catch(err){toast('지우지 못했어요')}return}
 });
-sheetsBox.addEventListener('keydown',e=>{if(e.key==='Enter'){const so=e.target.closest('[data-showopen]');if(so&&e.target===so)openShow(so.dataset.showopen)}});
+sheetsBox.addEventListener('keydown',e=>{if(e.key==='Enter'){const so=e.target.closest('[data-showopen]');if(so&&e.target===so)openShow(so.dataset.showopen);const dop=e.target.closest('[data-draftopen]');if(dop&&e.target===dop)openDraft(dop.dataset.draftopen)}});
 sheetsBox.addEventListener('dragstart',e=>{const r=e.target.closest('.bgm-row[draggable]');if(!r)return;dragTr=r.dataset.tid;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','')}catch(x){}});
 sheetsBox.addEventListener('dragover',e=>{if(!dragTr)return;const r=e.target.closest('.bgm-row');if(!r)return;e.preventDefault();$$('.bgm-row.drop-over').forEach(x=>x!==r&&x.classList.remove('drop-over'));r.classList.add('drop-over')});
 sheetsBox.addEventListener('drop',e=>{if(!dragTr)return;const r=e.target.closest('.bgm-row');e.preventDefault();$$('.bgm-row.drop-over').forEach(x=>x.classList.remove('drop-over'));
@@ -4703,6 +4751,9 @@ onSheet('input',e=>{
   else if(k==='pfm'){const t=sh.pf[+id];if(t)t.m=v.trim()===''?null:Math.max(0,toNum(v))}
   else if(k==='wp'){const j=id.indexOf(':'),wid=id.slice(0,j),fk=id.slice(j+1),x=(sh.wp||[]).find(z=>z.id===wid);if(x&&['name','dmg','rng','att','ammo','mal'].includes(fk)){x[fk]=fk==='mal'?(v.trim()===''?'':String(Math.max(0,Math.min(100,toNum(v))))):v.slice(0,40);const pv=SE.querySelector(`[data-wpprev="${CSS.escape(wid)}"]`);if(pv)pv.textContent=wpPrev(x,sh)}}
   else if(k==='mind')sh.mind=v.slice(0,60);
+  else if(k==='dodgeadj'){sh.dodgeAdj=v.slice(0,6);const cb=e.target.closest('.cb'),DG=dodgeOf(sh);if(cb&&DG){cb.querySelector('b').textContent=DG.v;
+    cb.querySelectorAll('small').forEach((sm,i)=>{if(i)sm.remove();else sm.innerHTML=`${Math.floor(DG.v/2)} · ${Math.floor(DG.v/5)}${DG.raw?(DG.ok?` · ${DG.set?'직접 지정':'기능치 '+DG.base+' '+esc(DG.raw)}`:''):''}`});
+    if(DG.raw&&!DG.ok)cb.querySelector('small').insertAdjacentHTML('afterend','<small><em class="db-bad">조정 값을 읽지 못했어요</em></small>')}}
   else if(k==='dbadd'){sh.dbAdd=v.slice(0,20);(sh.wp||[]).forEach(x=>{const pv=SE.querySelector(`[data-wpprev="${CSS.escape(x.id)}"]`);if(pv)pv.textContent=wpPrev(x,sh)})}
   else if(k==='spl'||k==='spv'||k==='spb'){const x=(sh.sp||[]).find(z=>z.id===id);if(!x)return;if(k==='spl')x.label=v.slice(0,20);else x[k==='spv'?'v':'b']=toNum(v);
     const sm=SE.querySelector('[data-sum="sp"]');if(sm){const S=spSum(sh);sm.innerHTML=`특별 포인트 <b class="${S.pool&&S.used>S.pool?'over':''}">${S.used}</b> / ${S.pool||'—'}`}

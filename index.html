@@ -721,6 +721,101 @@ html.has-sys body{padding-top:38px}
 .char .x.edit.on{opacity:1;background:var(--accent-soft);border-radius:6px}
 /* 떠 있는 창: 크기를 줄여도 안 깨지게 */
 .sheet{container-type:inline-size}
+/* ---------- 한눈에 보기 ---------- */
+.ovw{display:flex;flex-direction:column;gap:10px}
+.tab-tip{margin:0;padding:8px 12px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:12.5px;line-height:1.6}
+.tab-tip b{color:var(--accent)}
+.adj-list{display:flex;flex-direction:column;gap:8px}
+.adj{display:grid;grid-template-columns:84px 64px minmax(0,150px) minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+.adj-k{font-size:13px;font-weight:700}
+.adj-v{font:700 16px var(--f-mono);text-align:center}
+.adj .db-add{max-width:none;margin:0;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:5px 8px;font:13px var(--f-mono);color:var(--ink)}.adj .db-add:focus{outline:none;border-color:var(--accent)}
+.adj-n{font-size:11.5px;color:var(--muted)}
+@container (max-width:460px){.adj{grid-template-columns:76px 1fr}.adj .db-add{grid-column:1/-1}.adj-n{grid-column:1/-1}}
+.ov-max{width:34px;border:1px solid transparent;border-radius:5px;background:none;font:600 13px var(--f-mono);color:var(--muted);text-align:center;padding:1px 0}
+.ov-max:hover{border-color:var(--line)}.ov-max:focus{outline:none;border-color:var(--resc);color:var(--ink)}
+.ov-ckbox{margin:0 0 10px;padding:8px 10px 6px;border-radius:10px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.ov-ckh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ov-ckh b{font-size:12.5px;color:var(--accent)}
+.ov-ckh span{font-size:11px;color:var(--muted)}
+.ov-ckh .rollb{margin:0 0 0 auto;padding:2px 9px}
+.ov-ckbox .ov-sk{border-bottom-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.ov-ckbox .ov-skv{background:var(--sheet)}
+.ov-card{border:1px solid var(--line);border-radius:12px;background:var(--sheet);padding:10px 12px 12px;min-width:0}
+.ov-h{display:flex;align-items:baseline;gap:7px;margin:0 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--accent-soft)}
+.ov-h b{font-size:13.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.ov-h small{font:700 9.5px var(--f-mono);letter-spacing:.14em;color:var(--muted);opacity:.75}
+.ov-hint{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500;text-align:right}
+.ov-top{display:grid;grid-template-columns:1fr;gap:10px}
+.ov-inv-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.ov-f{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ov-f>span{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.ov-f input,.ov-ro{border:0;border-bottom:1px solid var(--line);background:none;padding:3px 1px;font-size:13.5px;color:var(--ink);border-radius:0;min-width:0;width:100%}
+.ov-f input:focus{outline:none;border-bottom-color:var(--accent)}
+.ov-ro{color:var(--muted)}
+.ov-name{grid-column:1/-1}.ov-name input{font-size:16px;font-weight:700}
+.ov-ab-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ov-ab{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:6px;border:1px solid var(--line);border-radius:10px;padding:5px 7px 5px 9px;background:var(--sunk)}
+.ov-abk{grid-column:1;grid-row:1/3;text-align:left;border:0;background:none;padding:0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.25;cursor:pointer;min-width:0}
+span.ov-abk{cursor:default}
+.ov-abk small{display:block;font:700 9.5px var(--f-mono);letter-spacing:.1em;color:var(--muted)}
+button.ov-abk:hover{color:var(--accent)}
+.ov-abv{grid-column:2;grid-row:1;width:44px;text-align:center;border:1px solid var(--line);border-radius:7px;background:var(--sheet);font:700 17px var(--f-mono);color:var(--ink);padding:2px 0}
+b.ov-abv{border-color:transparent;background:none;display:block}
+.ov-abv:focus{outline:none;border-color:var(--accent)}
+.ov-sub{grid-column:2;grid-row:2;justify-self:center}
+.ov-note{font-size:10.5px;color:var(--muted)}
+.ov-hf{display:inline-flex;gap:2px}
+.ov-hf i{font:600 10.5px var(--f-mono);font-style:normal;color:var(--muted);min-width:18px;text-align:center;padding:0 2px;border:1px solid var(--line);border-radius:4px;background:var(--sheet);line-height:15px}
+.ov-ab.mov{background:var(--accent-soft);border-color:transparent}
+.ov-trks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ov-trk{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--sheet);display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--resc)}
+.ov-trk-h{display:flex;align-items:baseline;gap:6px}
+.ov-trk-h b{font-size:13px;font-weight:800;color:var(--resc)}
+.ov-trk-h small{font:700 9px var(--f-mono);letter-spacing:.14em;color:var(--muted)}
+.ov-trk-n{display:flex;align-items:center;gap:5px}
+.ov-trk-n .num{width:46px;text-align:center;font:700 18px var(--f-mono);border:1px solid var(--line);border-radius:7px;background:var(--sunk);color:var(--ink);padding:2px 0}
+.ov-trk-n .num:focus{outline:none;border-color:var(--resc)}
+.ov-of{font:600 13px var(--f-mono);color:var(--muted);margin-right:auto}
+.ov-trk .res-bar{height:6px}
+.ov-trk-st .st-chips{gap:4px}.ov-trk-st .st-chip{font-size:11px;padding:2px 8px}
+.ov-sanb{margin-top:0;align-self:flex-start}
+.ov-sk-g{columns:3 180px;column-gap:18px;column-rule:1px solid var(--line)}
+.ov-sk{display:grid;grid-template-columns:18px minmax(0,1fr) 36px auto;align-items:center;gap:5px;padding:2px 0;break-inside:avoid;border-bottom:1px dotted var(--line)}
+.ov-ck{width:16px;height:16px;border:1px solid var(--line);border-radius:4px;background:var(--sheet);padding:0;font-size:10px;line-height:1;color:transparent}
+.ov-ck.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sheet.ro .ov-ck{pointer-events:none}.sheet.ro .ov-ck:not(.on){visibility:hidden}
+.ov-skn{border:0;background:none;padding:0;text-align:left;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-width:0}
+span.ov-skn{cursor:default}
+button.ov-skn:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.ov-sk.up .ov-skn{font-weight:700;color:var(--accent)}
+.ov-sk.sp .ov-skn{color:var(--rose)}
+.ov-skv{width:36px;text-align:center;border:1px solid transparent;border-radius:5px;background:var(--sunk);font:700 13px var(--f-mono);color:var(--ink);padding:1px 0}
+.ov-skv:hover{border-color:var(--line)}.ov-skv:focus{outline:none;border-color:var(--accent);background:var(--sheet)}
+.ov-foot{margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+.ov-bot{display:grid;grid-template-columns:1fr;gap:10px}
+.ov-tbl{overflow-x:auto}
+.ov-wp table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ov-wp th{font-size:10.5px;font-weight:700;color:var(--muted);text-align:left;padding:3px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ov-wp td{padding:5px;border-bottom:1px dotted var(--line);vertical-align:middle}
+.ov-wp .n{text-align:center;font-family:var(--f-mono);font-weight:600}
+.ov-wpn b{display:block;font-weight:700}.ov-wpn small{font-size:10.5px;color:var(--muted)}
+.ov-dmg{font-family:var(--f-mono);white-space:nowrap}.ov-dmg small{color:var(--accent);font-weight:700}
+.ov-wpa{white-space:nowrap;text-align:right}.ov-wpa .rollb{margin:0 0 0 3px;padding:2px 6px}
+.ov-cb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ov-cbi{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);border-radius:10px;padding:7px 4px;background:var(--sunk);text-align:center}
+.ov-cbi>span:first-child{font-size:11px;font-weight:700;color:var(--muted)}
+.ov-cbi b{font:700 17px var(--f-mono);color:var(--ink)}
+.ov-cbi .rollb{margin:0;padding:1px 8px}
+@container (min-width:600px){
+  .ov-top{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .ov-trks{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ov-bot{grid-template-columns:minmax(0,1fr) 220px}
+  .ov-cb-g{grid-template-columns:1fr 1fr}.ov-cbi.dodge{grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px}
+}
+@container (max-width:520px){.ov-wp .opt{display:none}.ov-sk-g{columns:2 150px}}
+@container (max-width:360px){.ov-ab-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-inv-g{grid-template-columns:1fr}}
+
 .sheet.fwin{min-width:260px;min-height:200px}
 .sheet::after{content:"";position:absolute;right:3px;bottom:3px;width:10px;height:10px;pointer-events:none;opacity:.45;
   background:linear-gradient(135deg,transparent 45%,var(--muted) 45% 52%,transparent 52% 68%,var(--muted) 68% 75%,transparent 75%)}
@@ -1700,7 +1795,7 @@ const FIREBASE_CONFIG = {
   appId: "1:408083328859:web:3856e1b16e84eff45a747e",
   measurementId: "G-KHGVNGNGN5"
 };
-const BUILD_ID = '20261115133011'; // 배포 파일을 만들 때마다 바뀌는 번호예요
+const BUILD_ID = '20261210024046'; // 배포 파일을 만들 때마다 바뀌는 번호예요
 /* 다른 사이트가 이 사이트를 몰래 틀 안에 넣어 클릭을 유도하지 못하게 막아요 (배포 사이트에서만) */
 if(FIREBASE_CONFIG&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch(e){}}
 
@@ -3627,7 +3722,7 @@ function statTabHTML(c,sh,kind,ro){
   const abHTML=sh.ab.map(a=>`<div class="ab"><span class="ab-k">${esc(a.label)}<small>${esc(a.k)}</small></span>
       <input data-f="ab:${esc(a.id)}" value="${esc(a.v)}" inputmode="numeric" aria-label="${esc(a.label)}">
       <span class="ab-sub" data-sub="ab:${esc(a.id)}">${esc(abSub(kind,sh,a))}</span>
-      <button class="rollb" data-sroll="ab:${esc(a.id)}">🎲 굴림</button>${kind==='coc'&&COC_GEN[a.k]&&!ro?`<button class="ab-gen ed" data-sgen="${esc(a.id)}" title="${genLabel(a.k)}로 이 특성치를 굴려 정해요">${genLabel(a.k)}로 정하기</button>`:''}</div>`).join('')+(kind==='coc'?cocAutoTiles(sh):'');
+      <button class="rollb" data-sroll="ab:${esc(a.id)}">🎲 굴림</button>${kind==='coc'&&COC_GEN[a.k]&&!ro?`<button class="ab-gen ed" data-sgen="${esc(a.id)}" title="${genLabel(a.k)}로 이 특성치를 굴려 정해요">${genLabel(a.k)}로 정하기</button>`:''}</div>`).join('');
   const favs=sh.sk.filter(s=>s.fav),tab=skTab||(favs.length?'fav':'all'),list=tab==='fav'?favs:sh.sk;
   const skHTML=list.map(s=>`<div class="sk${s.b!=null&&(+s.v||0)>(+s.b)?' up':''}" data-skrow="${esc(s.label)}" data-skid="${esc(s.id)}"${skEdit&&!ro?' draggable="true"':''}>
       ${skEdit&&!ro?'<span class="grip" title="끌어서 순서 바꾸기">⠿</span>':`<button class="star${s.fav?' on':''}" data-sfav="${esc(s.id)}" aria-pressed="${!!s.fav}" title="${s.fav?'자주 쓰는 항목에서 빼기':'자주 쓰는 항목에 넣기'}" aria-label="${esc(s.label)} 자주 쓰는 항목">★</button>`}
@@ -3645,9 +3740,8 @@ function statTabHTML(c,sh,kind,ro){
       ${kind!=='free'?`<button class="btn sm" data-srand>${kind==='coc'?'🎲 특성치 굴려 정하기':'🎲 4d6 굴려 정하기'}</button>`:''}
     </div>
     ${kind==='coc'?lastHTML(c,sh,ro):''}
-    <section><div class="sh-h"><h3>자원</h3></div><div class="res-list">${resHTML}</div></section>
-    <section><div class="sh-h"><h3>능력치</h3><span class="sh-sum" data-sum="ab">${sum.ab}</span></div><div class="ab-grid">${abHTML}</div></section>
-    ${kind==='coc'?sanHTML(sh,ro):''}
+    ${kind==='coc'?'<p class="tab-tip">체력·이성·행운과 피해 보너스·이동력은 <b>한눈에</b> 탭에서 보고 바꿔요. 여기서는 특성치와 기능을 정해요.</p>':`<section><div class="sh-h"><h3>자원</h3></div><div class="res-list">${resHTML}</div></section>`}
+    <section><div class="sh-h"><h3>${kind==='coc'?'특성치':'능력치'}</h3><span class="sh-sum" data-sum="ab">${sum.ab}</span></div><div class="ab-grid">${abHTML}</div></section>
     ${kind==='coc'?ageHTML(c,sh,ro):''}
     <section><div class="sh-h"><h3>${kind==='coc'?'기능':kind==='dnd'?'기술 · 보너스':'항목'}</h3><span class="sh-sum" data-sum="sk">${sum.sk}</span></div>
       ${pfHTML}
@@ -3705,6 +3799,10 @@ function spHTML(kind,sh,ro){
 }
 function infoTabHTML(c,kind){
   const player=(R.memberNames||{})[ownerOf(c)]||'';
+  if(kind==='coc')return `<p class="tab-tip">이름·직업·나이 같은 기본 정보는 <b>한눈에</b> 탭 맨 위에서 바꿔요.</p>
+    <section><div class="sh-h"><h3>취미 · 소지품</h3></div><div class="info-grid">${INFO_FIELDS.coc.filter(([k])=>k==='hobby'||k==='items').map(([k,l,t,h])=>field('info',k,l,c.info[k],t,h)).join('')}</div></section>
+    ${wealthHTML(c,sheetOf(c),!canEdit(c))}
+    <section><div class="sh-h"><h3>배경 이야기</h3></div><div class="info-grid">${STORY_FIELDS.coc.map(([k,l])=>field('story',k,l,c.story[k],'l',0)).join('')}</div></section>`;
   return `<section><div class="sh-h"><h3>기본 정보</h3></div><div class="info-grid">
       <label class="sf"><span>이름</span><input data-f="name" value="${esc(c.name)}" maxlength="20"></label>
       <div class="sf"><span>플레이어 <small class="lock-hint" title="플레이어 이름은 계정 닉네임을 따라가요. 홈의 '내 정보'에서 닉네임을 바꿀 수 있어요">🔒 고정</small></span><div class="ro-val" aria-readonly="true">${esc(player)||'—'}</div></div>
@@ -3762,6 +3860,60 @@ function flushSecretW(cid){
 function flushSecret(){for(const cid of wins.keys())flushSecretW(cid)}
 /* 시트의 긴 글 칸은 적은 만큼 늘어나서, 칸 안에서 따로 스크롤하지 않아도 다 보여요 */
 function growTA(t){if(!t)return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,parseFloat(getComputedStyle(t).minHeight)||0)+'px'}
+/* ---------------- 한눈에 보기 (CoC): Roll20 시트처럼 한 화면에 다 모아요 ---------------- */
+const OV_AB=['STR','DEX','POW','CON','APP','EDU','SIZ','INT'];
+function ovHalf(v){v=+v||0;return `<span class="ov-hf"><i>${Math.floor(v/2)}</i><i>${Math.floor(v/5)}</i></span>`}
+function overviewTabHTML(c,sh,ro){
+  const player=(R.memberNames||{})[ownerOf(c)]||'',inf=c.info||{};
+  const D=cocDB(sh),M=cocMov(sh),DG=dodgeOf(sh);
+  const line=(k,l,ph='')=>`<label class="ov-f"><span>${l}</span><input data-f="info:${k}" value="${esc(inf[k]||'')}" maxlength="60" placeholder="${esc(ph)}"></label>`;
+  const inv=`<section class="ov-card ov-inv"><div class="ov-h"><b>탐사자</b><small>INVESTIGATOR</small></div>
+    <div class="ov-inv-g"><label class="ov-f ov-name"><span>이름</span><input data-f="name" value="${esc(c.name)}" maxlength="20"></label>
+      <div class="ov-f"><span>플레이어 <small title="계정 닉네임을 따라가요">🔒</small></span><div class="ov-ro">${esc(player)||'—'}</div></div>
+      ${line('job','직업')}${line('age','나이')}${line('sex','성별')}${line('home','거주지')}${line('birth','출신지')}</div></section>`;
+  const abCell=k=>{const a=sh.ab.find(x=>x.k===k);if(!a)return '';
+    return `<div class="ov-ab">${ro?`<span class="ov-abk">${esc(a.label)}<small>${esc(k)}</small></span>`:`<button class="ov-abk" data-sroll="ab:${esc(a.id)}" title="${esc(a.label)} 굴리기">${esc(a.label)}<small>${esc(k)}</small></button>`}
+      <input class="ov-abv" data-f="ab:${esc(a.id)}" value="${esc(a.v)}" inputmode="numeric" aria-label="${esc(a.label)}"><span class="ov-sub" data-ovhf="ab:${esc(a.id)}">${ovHalf(a.v)}</span></div>`};
+  const chr=`<section class="ov-card ov-chr"><div class="ov-h"><b>특성치</b><small>CHARACTERISTICS</small><span class="ov-hint">이름을 누르면 굴려요</span></div>
+    <div class="ov-ab-g">${OV_AB.map(abCell).join('')}<div class="ov-ab mov"><span class="ov-abk">이동력<small>MOV</small></span><b class="ov-abv" data-ov="mov">${M.mov}</b><span class="ov-sub ov-note" data-ov="movn">${M.pen?'나이 −'+M.pen:''}</span></div></div></section>`;
+  const trk=(label,en,col,id,cur,max,step,bar,chips,extra='',maxF='')=>{const pct=Math.max(0,Math.min(100,(+cur||0)/(+max||1)*100));
+    return `<div class="ov-trk" style="--resc:${col}"><div class="ov-trk-h"><b>${label}</b><small>${en}</small></div>
+      <div class="ov-trk-n"><button class="step" data-sres="${step}:-1" aria-label="${label} 내리기">−</button><input class="num" data-f="${id}" value="${esc(cur)}" inputmode="numeric" aria-label="현재 ${label}"><span class="ov-of">/ ${maxF?`<input class="ov-max" data-f="${maxF}" value="${esc(max)}" inputmode="numeric" aria-label="최대 ${label}" title="최대 ${label}">`:esc(max)}</span><button class="step" data-sres="${step}:1" aria-label="${label} 올리기">+</button></div>
+      <div class="res-bar"><i data-bar="${bar}" style="width:${pct}%"></i></div>${chips?`<div class="ov-trk-st">${chips}</div>`:''}${extra}</div>`};
+  const hp=cocRes(sh,'체력'),mp=cocRes(sh,'마력'),san=cocRes(sh,'이성'),lk=sh.ab.find(x=>x.k==='LUCK');
+  const trks=`<div class="ov-trks">
+    ${hp?trk('체력','HP',safeColor(hp.color||'#c94a6b'),'rescur:'+hp.id,hp.cur,hp.max,hp.id,hp.id,stChips(sh,ro,['mw','uncon','dying']),'','resmax:'+hp.id):''}
+    ${san?trk('이성','SANITY',safeColor(san.color||'#5b2fa8'),'rescur:'+san.id,san.cur,cocSanMax(sh),san.id,san.id,stChips(sh,ro,['tmp','ind']),ro?'':'<button class="rollb ed ov-sanb" data-sanroll title="잃는 이성(성공/실패)은 ‘전투 · 이성’ 탭에서 정해요">🧠 이성 판정</button>'):''}
+    ${mp?trk('마력','MAGIC',safeColor(mp.color||'#2a7fb8'),'rescur:'+mp.id,mp.cur,mp.max,mp.id,mp.id,'','','resmax:'+mp.id):''}
+    ${lk?trk('행운','LUCK','#c09a2c','ab:'+lk.id,lk.v,sh.luck0||'—','@luck','luck','',ro?'':`<button class="rollb ed ov-sanb" data-sroll="ab:${esc(lk.id)}">🍀 행운 판정</button>`):''}</div>`;
+  const skRow=(x,isSp)=>{const key=(isSp?'sp:':'sk:')+x.id,up=(+x.v||0)>(isSp?(+x.b||0):(x.b==null?(+x.v||0):+x.b));
+    return `<div class="ov-sk${up?' up':''}${isSp?' sp':''}">${isSp||true?`<button class="ov-ck${x.ck?' on':''}" data-sck="${esc(x.id)}" aria-pressed="${!!x.ck}" title="${x.ck?'성장 체크 빼기':'성장 체크'}" aria-label="${esc(x.label)} 성장 체크">✓</button>`:''}
+      ${ro?`<span class="ov-skn">${isSp?'✦ ':''}${esc(x.label)}</span>`:`<button class="ov-skn" data-sroll="${key}" title="${esc(x.label)} 굴리기${x.b!=null?' · 기본 '+esc(x.b):''}">${isSp?'✦ ':''}${esc(x.label)}</button>`}
+      <input class="ov-skv" data-f="${isSp?'spv':'sk'}:${esc(x.id)}" value="${esc(x.v)}" inputmode="numeric" aria-label="${esc(x.label)} 값"><span data-ovhf="${key}">${ovHalf(x.v)}</span></div>`};
+  const sum=summary('coc',sh),ckSk=sh.sk.filter(x=>x.ck),ckSp=(sh.sp||[]).filter(x=>x.ck),nCk=ckSk.length+ckSp.length;
+  const skills=`<section class="ov-card ov-skills"><div class="ov-h"><b>기능</b><small>SKILLS</small><span class="ov-hint" data-sum="sk">${sum.sk}</span></div>
+    ${nCk?`<div class="ov-ckbox"><div class="ov-ckh"><b>✓ 체크한 기능 ${nCk}</b><span>판정에 성공하면 자동으로 체크돼요 · 체크를 풀면 아래로 돌아가요</span>${ro?'':'<button class="rollb ed" data-sgrowall title="체크한 기능을 모두 성장 굴림해요">📈 성장 굴림</button>'}</div>
+      <div class="ov-sk-g">${ckSk.map(x=>skRow(x,false)).join('')}${ckSp.map(x=>skRow(x,true)).join('')}</div></div>`:''}
+    <div class="ov-sk-g">${sh.sk.filter(x=>!x.ck).map(x=>skRow(x,false)).join('')}${(sh.sp||[]).filter(x=>!x.ck).map(x=>skRow(x,true)).join('')}</div>
+    <p class="ov-foot">기능 이름을 누르면 1d100으로 굴려요 · 오른쪽 작은 숫자는 어려움(½) · 극단(⅕) · 이름 바꾸기·추가·순서는 ‘특성치 · 기능’ 탭에서</p></section>`;
+  const wpRows=(sh.wp||[]).map(x=>{const sk=wpSk(sh,x.skill),v=sk?+sk.v||0:null;
+    return `<tr><td class="ov-wpn"><b>${esc(x.name||'이름 없는 무기')}</b><small>${sk?esc(sk.label):'기능 고르기'}</small></td>
+      <td class="n">${v==null?'—':v}</td><td class="n">${v==null?'—':Math.floor(v/2)}</td><td class="n">${v==null?'—':Math.floor(v/5)}</td>
+      <td class="ov-dmg" title="${esc(wpPrev(x,sh))}">${esc(x.dmg||'—')}${x.db?' <small>+DB</small>':''}</td><td class="opt">${esc(x.rng||'—')}</td><td class="opt">${esc(x.att||'—')}</td><td class="opt">${esc(x.ammo||'—')}</td><td class="opt">${esc(x.mal||'—')}</td>
+      <td class="ov-wpa">${ro?'':`<button class="rollb ed" data-wpatk="${esc(x.id)}" title="공격 판정">🎯</button><button class="rollb ed" data-wpdmg="${esc(x.id)}" title="피해">💥</button><button class="rollb ed" data-wpext="${esc(x.id)}" title="극단적 성공 피해">💥💥</button>`}</td></tr>`}).join('');
+  const weapons=`<section class="ov-card ov-wp"><div class="ov-h"><b>무기</b><small>WEAPONS</small><span class="ov-hint">추가·수정은 ‘전투 · 이성’ 탭에서</span></div>
+    ${wpRows?`<div class="ov-tbl"><table><thead><tr><th>무기</th><th class="n">일반</th><th class="n">어려움</th><th class="n">극단</th><th>피해</th><th class="opt">사거리</th><th class="opt">횟수</th><th class="opt">장탄</th><th class="opt">고장</th><th></th></tr></thead><tbody>${wpRows}</tbody></table></div>`:'<p class="ov-foot">무기가 없어요. ‘전투 · 이성’ 탭에서 추가할 수 있어요.</p>'}</section>`;
+  const combat=`<section class="ov-card ov-cb"><div class="ov-h"><b>전투</b><small>COMBAT</small></div>
+    <div class="ov-cb-g"><div class="ov-cbi"><span>피해 보너스</span><b data-ov="db">${D.db==='0'?'없음':esc(D.db)}</b></div>
+      <div class="ov-cbi"><span>체구</span><b data-ov="build">${D.build>0?'+':''}${D.build}</b></div>
+      <div class="ov-cbi dodge"><span>회피</span><b data-ov="dodge">${DG?esc(DG.v):'—'}</b>${DG?`<span data-ov="dodgehf">${ovHalf(DG.v)}</span>${ro?'':`<button class="rollb ed" data-sroll="sk:${esc(DG.x.id)}">🎲</button>`}`:''}</div></div></section>`;
+  return `${lastHTML(c,sh,ro)}<div class="ovw">
+    <div class="ov-top">${inv}${chr}</div>
+    ${trks}
+    ${skills}
+    <div class="ov-bot">${weapons}${combat}</div>
+  </div>`;
+}
 function renderSheet(){
   const el=SE;const c=R&&R.chars.find(x=>x.id===sheetCid);
   if(!c){closeSheet(sheetCid);return}
@@ -3769,9 +3921,12 @@ function renderSheet(){
   const ownerName=(R.memberNames||{})[ownerOf(c)]||'';
   if(!ro)watchSecretFor(c);
   if(sheetTab==='secret'&&ro)sheetTab='stat';
-  if(sheetTab==='combat'&&kind!=='coc')sheetTab='stat';
-  const tabs=[['stat','능력치'],...(kind==='coc'?[['combat','전투']]:[]),['info','정보'],['story','서사'],...(ro?[]:[['secret','🔒 비밀']])];
-  const body=sheetTab==='combat'?combatTabHTML(c,sh,ro):sheetTab==='info'?infoTabHTML(c,kind):sheetTab==='story'?storyTabHTML(c,kind):sheetTab==='secret'?secretTabHTML(c):statTabHTML(c,sh,kind,ro);
+  if((sheetTab==='combat'||sheetTab==='sum')&&kind!=='coc')sheetTab='stat';
+  if(sheetTab==='story'&&kind==='coc')sheetTab='info';
+  // CoC: 한눈에(플레이) · 특성치·기능(만들기) · 전투·이성 · 정보·서사 — 겹치는 칸 없이 나눠요
+  const tabs=kind==='coc'?[['sum','한눈에'],['stat','특성치 · 기능'],['combat','전투 · 이성'],['info','정보 · 서사'],...(ro?[]:[['secret','🔒 비밀']])]
+    :[['stat','능력치'],['info','정보'],['story','서사'],...(ro?[]:[['secret','🔒 비밀']])];
+  const body=sheetTab==='sum'?overviewTabHTML(c,sh,ro):sheetTab==='combat'?combatTabHTML(c,sh,ro):sheetTab==='info'?infoTabHTML(c,kind):sheetTab==='story'?storyTabHTML(c,kind):sheetTab==='secret'?secretTabHTML(c):statTabHTML(c,sh,kind,ro);
   const scroll=el.querySelector('.sheet-body')?.scrollTop||0;
   el.innerHTML=`<div class="sheet-head" style="--cc:${safeColor(c.color)}">${dot(c)}<div class="sheet-title"><b data-stitle>${esc(c.name)}</b><span>${esc(c.note||'캐릭터 시트')}${ownerName&&ownerOf(c)!==me.uid?' · '+esc(ownerName):''}</span></div>
       <span class="sheet-grip" aria-hidden="true">⠿ 끌어서 이동</span>${ro?'<span class="ro-chip" title="다른 사람의 캐릭터라 고칠 수 없어요">👀 보기 전용</span>':''}${ownerOf(c)===me.uid?`<button class="x lib-save" data-slib style="opacity:1" title="내 캐릭터 보관함에 저장 (다른 세션에서 불러올 수 있어요)" aria-label="보관함에 저장">📥</button>`:''}<button class="x" style="opacity:1;font-size:18px;width:32px;height:32px" data-sclose aria-label="시트 닫기">×</button></div>
@@ -3816,8 +3971,11 @@ function openSheet(cid){
   if(w){frontWin(w.el);return}
   const el=document.createElement('aside');el.className='sheet';el.dataset.cid=cid;el.setAttribute('aria-label','캐릭터 시트');
   $('#sheets').appendChild(el);
-  w={el,st:{tab:'stat',skTab:null,skEdit:false,secretText:null,secretUnsub:null,pend:null,t:null}};wins.set(cid,w);
+  const cc=R&&R.chars.find(x=>x.id===cid),isCoc=!!cc&&cc.sheetKind==='coc';
+  w={el,st:{tab:isCoc?'sum':'stat',skTab:null,skEdit:false,secretText:null,secretUnsub:null,pend:null,t:null}};wins.set(cid,w);
   renderWin(cid);placeWin(el);if(winRO)winRO.observe(el);
+  // 한눈에 보기는 넓을수록 보기 좋아서, 좁게 열리면 화면이 허락하는 만큼 넓혀요
+  if(isCoc&&!mobileSheet()&&el.offsetWidth<640&&innerWidth>=900){el.style.width=Math.min(820,innerWidth-32)+'px';clampWin(el)}
 }
 function closeSheet(cid){
   if(cid==null){return}
@@ -4055,28 +4213,31 @@ function combatTabHTML(c,sh,ro){
       <span class="wp-acts">${ro?'':`<button class="rollb ed" data-wpatk="${esc(x.id)}">🎯 공격 ${sk?esc(sk.v):''}</button><button class="rollb ed" data-wpdmg="${esc(x.id)}">💥 피해</button><button class="rollb ed" data-wpext="${esc(x.id)}" title="극단적 성공일 때의 피해예요. 관통 무기는 최대 피해에 한 번 더 굴려 더해요">💥 극단적</button>`}</span></div>
   </div>`}).join('');
   const sl=sh.sanl||{s:'0',f:'1D6'},ck=allSk(sh).filter(s=>s.ck);
-  return `${lastHTML(c,sh,ro)}<section><div class="sh-h"><h3>전투 수치</h3><span class="sh-sum">근력 + 크기 = ${D.sum}</span></div>
-    <div class="cb-grid">
-      <div class="cb cb-db"><span>피해 보너스</span><b class="${D.db.length>5?'long':''}">${D.db==='0'?'없음':esc(D.db)}</b>${D.add?`<small>${D.addOk?(D.set?`직접 지정 · 자동 ${D.base==='0'?'없음':esc(D.base)}`:`자동 ${D.base==='0'?'없음':esc(D.base)} · 추가 ${esc(D.add)}`):'<em class="db-bad">추가 값을 읽지 못했어요</em>'}</small>`:''}
-        ${ro?'':`<input class="db-add" data-f="dbadd" value="${esc(sh.dbAdd||'')}" maxlength="20" placeholder="추가 +1 · +1D4" title="자동 피해 보너스에 더할 값이에요. +1, +1D4, -1 처럼 적어요. =1D6 처럼 = 로 시작하면 자동 값 대신 그 값을 써요." aria-label="추가 피해 보너스">`}</div>
-      <div class="cb"><span>체구</span><b>${D.build>0?'+':''}${D.build}</b></div>
-      <div class="cb"><span>이동력</span><b>${M.mov}</b>${M.pen?`<small>나이 −${M.pen}</small>`:''}</div>
-      <div class="cb cb-db"><span>회피</span><b>${DG?esc(DG.v):'—'}</b>${DG?`<small>${Math.floor(DG.v/2)} · ${Math.floor(DG.v/5)}${DG.raw?(DG.ok?` · ${DG.set?'직접 지정':'기능치 '+DG.base+' '+esc(DG.raw)}`:''):''}</small>${DG.raw&&!DG.ok?'<small><em class="db-bad">조정 값을 읽지 못했어요</em></small>':''}${ro?'':`<button class="rollb ed" data-sroll="sk:${esc(DG.x.id)}">🎲 회피</button><input class="db-add" data-f="dodgeadj" value="${esc(sh.dodgeAdj||'')}" maxlength="6" placeholder="조정 +10 · 60" title="+10, -5 처럼 적으면 회피 기능치에 더하고, 60 처럼 숫자만 적으면 그 값으로 바꿔요. 비우면 원래대로 돌아가요." aria-label="회피 수동 조정">`}`:''}</div>
-    </div></section>
-  <section><div class="sh-h"><h3>체력과 상태</h3>${hp?`<span class="sh-sum">중상 기준: 한 번에 ${Math.ceil((+hp.max||0)/2)} 이상</span>`:''}</div>
-    ${hp?`<div class="res" style="--resc:${safeColor(hp.color||'#c94a6b')}"><span class="res-k">체력</span><div class="res-bar"><i style="width:${Math.max(0,Math.min(100,(+hp.cur||0)/(+hp.max||1)*100))}%"></i></div><span class="res-num"><b class="hp-now">${esc(hp.cur)}</b>/${esc(hp.max)}</span></div>`:''}
-    ${ro?'':`<div class="hit-row"><input class="num" data-cbdmg value="" inputmode="numeric" placeholder="0" aria-label="피해 또는 회복 양"><button class="btn sm ed" data-cbhit>피해 입기</button><button class="btn sm ed" data-cbheal>회복하기</button></div>`}
-    ${stChips(sh,ro)}</section>
-  ${(sh.sp||[]).length?`<section><div class="sh-h"><h3>특별 기능</h3><span class="sh-sum">무기의 ‘기능’에서도 고를 수 있어요</span></div>
-    <div class="sp-quick">${sh.sp.map(x=>`<span class="spq"><b>✦ ${esc(x.label)}</b><span class="spq-v">${esc(x.v)}<small>${Math.floor((+x.v||0)/2)} · ${Math.floor((+x.v||0)/5)}</small></span>${ro?'':`<button class="rollb ed" data-sroll="sp:${esc(x.id)}">🎲</button>`}</span>`).join('')}</div></section>`:''}
+  return `${lastHTML(c,sh,ro)}
+  <p class="tab-tip">체력·이성 수치와 상태, 피해 보너스·체구·회피 값은 <b>한눈에</b> 탭에 모여 있어요. 여기서는 무기와 보정, 이성 판정 설정을 다뤄요.</p>
   <section><div class="sh-h"><h3>무기</h3><span class="sh-sum">${D.db==='0'?'':'피해 보너스 '+esc(D.db)}</span></div>
     <div class="wp-list">${wp||'<p class="sheet-foot">무기가 없어요.</p>'}</div>
     ${ro?'':'<button class="ghost ed" data-wpadd style="margin-top:6px">+ 무기 추가</button>'}</section>
-
+  <section><div class="sh-h"><h3>피해 · 회복</h3>${hp?`<span class="sh-sum">체력 <b>${esc(hp.cur)}</b> / ${esc(hp.max)} · 중상 기준 한 번에 ${Math.ceil((+hp.max||0)/2)} 이상</span>`:''}</div>
+    ${ro?'<p class="sheet-foot">주인과 방장만 쓸 수 있어요.</p>':`<div class="hit-row"><input class="num" data-cbdmg value="" inputmode="numeric" placeholder="0" aria-label="피해 또는 회복 양"><button class="btn sm ed" data-cbhit>피해 입기</button><button class="btn sm ed" data-cbheal>회복하기</button></div>
+    <p class="sheet-foot" style="margin-top:6px">중상·기절·빈사는 피해를 입을 때 자동으로 체크돼요.</p>`}</section>
+  <section><div class="sh-h"><h3>보정</h3><span class="sh-sum">시나리오나 상황에 따라 바꿔요</span></div>
+    <div class="adj-list">
+      <div class="adj"><span class="adj-k">피해 보너스</span><b class="adj-v">${D.db==='0'?'없음':esc(D.db)}</b>${ro?'':`<input class="db-add" data-f="dbadd" value="${esc(sh.dbAdd||'')}" maxlength="20" placeholder="+1 · +1D4 · =1D6" title="자동 피해 보너스에 더할 값이에요. +1, +1D4, -1 처럼 적어요. =1D6 처럼 = 로 시작하면 자동 값 대신 그 값을 써요." aria-label="추가 피해 보너스">`}
+        <small class="adj-n">${D.add?(D.addOk?(D.set?`직접 지정 · 자동 ${D.base==='0'?'없음':esc(D.base)}`:`자동 ${D.base==='0'?'없음':esc(D.base)} · 추가 ${esc(D.add)}`):'<em class="db-bad">추가 값을 읽지 못했어요</em>'):`근력+크기 ${D.sum}로 자동 계산`}</small></div>
+      ${DG?`<div class="adj"><span class="adj-k">회피</span><b class="adj-v">${esc(DG.v)}</b>${ro?'':`<input class="db-add" data-f="dodgeadj" value="${esc(sh.dodgeAdj||'')}" maxlength="6" placeholder="+10 · 60" title="+10, -5 처럼 적으면 회피 기능치에 더하고, 60 처럼 숫자만 적으면 그 값으로 바꿔요. 비우면 원래대로 돌아가요." aria-label="회피 수동 조정">`}
+        <small class="adj-n">${DG.raw?(DG.ok?(DG.set?'직접 지정':`기능치 ${DG.base} ${esc(DG.raw)}`):'<em class="db-bad">조정 값을 읽지 못했어요</em>'):`기능치 ${DG.base} 그대로`}</small></div>`:''}
+    </div></section>
+  ${san?`<section class="san-box"><div class="sh-h"><h3>이성 판정</h3><span class="sh-sum">현재 <b>${esc(san.cur)}</b> / ${cocSanMax(sh)} · 시작 ${esc(sh.san0!=null?sh.san0:cocG(sh,'POW'))}</span></div>
+    <div class="san-row"><label class="wf"><span>성공 시 잃는 이성</span><input data-f="sanl:s" value="${esc(sl.s)}" maxlength="12" placeholder="0"></label><label class="wf"><span>실패 시 잃는 이성</span><input data-f="sanl:f" value="${esc(sl.f)}" maxlength="12" placeholder="1D6"></label>
+      ${ro?'':'<button class="rollb ed" data-sanroll>🧠 이성 판정</button>'}</div>
+    <div class="mad-row"><span class="mad-lbl">광기의 발작</span>${ro?'':`<button class="rollb ed" data-mad="rt" title="장면 중에 바로 일어나는 발작이에요 (1D10 라운드)">🎲 실시간</button><button class="rollb ed" data-mad="sum" title="시간이 건너뛰어 정신을 차렸을 때의 결과예요 (1D10 시간)">🎲 요약</button>`}</div>
+    <label class="wf"><span>현재 정신 상태</span><input data-f="mind" value="${esc(sh.mind||'')}" maxlength="60" placeholder="평정심"></label>
+    <p class="sheet-foot">최대 이성은 99에서 크툴루 신화 기능치를 뺀 값이에요. 한 번에 5 이상 잃으면 일시적 광기, 하루에 이성의 1/5 이상 잃으면 장기적 광기를 알려 드려요.</p></section>`:''}
   <section><div class="sh-h"><h3>성장</h3><span class="sh-sum">성장 체크 ${ck.length}개</span></div>
-    <div class="grow-chips">${ck.length?ck.map(s=>`<span class="chip">${esc(s.label)} ${esc(s.v)}</span>`).join(''):'<span class="sheet-foot">기능 판정에 성공하면 자동으로 체크돼요. 능력치 탭의 ✓로 직접 고를 수도 있어요.</span>'}</div>
+    <div class="grow-chips">${ck.length?ck.map(s=>`<span class="chip">${esc(s.label)} ${esc(s.v)}</span>`).join(''):'<span class="sheet-foot">기능 판정에 성공하면 자동으로 체크돼요. 한눈에 탭의 ✓로 직접 고를 수도 있어요.</span>'}</div>
     ${ro||!ck.length?'':'<button class="btn sm ed" data-sgrowall style="margin-top:8px">📈 성장 굴림</button>'}</section>
-  <p class="sheet-foot">보너스·패널티 주사위는 입력창의 🎲 보정이 그대로 적용돼요. 굴린 결과는 이 인물 이름으로 로그에 올라가요.</p>`;
+  <p class="sheet-foot">보너스·패널티 주사위와 난이도는 입력창 위의 버튼이 그대로 적용돼요. 굴린 결과는 이 인물 이름으로 로그에 올라가요.</p>`;
 }
 /* 굴려서 로그에 올리기 (고장 판정 포함) */
 function cocCheck(label,target,cid,opt={}){
@@ -4727,6 +4888,16 @@ function refreshDerived(c){
   sh.ab.forEach(a=>{const s=el.querySelector(`[data-sub="ab:${CSS.escape(String(a.id))}"]`);if(s)s.textContent=abSub(kind,sh,a)});
   sh.sk.forEach(x=>{const s=el.querySelector(`[data-sub="sk:${CSS.escape(String(x.id))}"]`);if(s)s.textContent=skSub(kind,sh,x)});
   sh.res.forEach(r=>{const b=el.querySelector(`[data-bar="${CSS.escape(String(r.id))}"]`);if(b)b.style.width=Math.max(0,Math.min(100,(+r.cur||0)/(+r.max||1)*100))+'%'});
+  if(kind==='coc'&&el.querySelector('.ovw')){
+    sh.ab.forEach(a=>{const s=el.querySelector(`[data-ovhf="ab:${CSS.escape(String(a.id))}"]`);if(s)s.innerHTML=ovHalf(a.v)});
+    sh.sk.forEach(x=>{const s=el.querySelector(`[data-ovhf="sk:${CSS.escape(String(x.id))}"]`);if(s)s.innerHTML=ovHalf(x.v)});
+    (sh.sp||[]).forEach(x=>{const s=el.querySelector(`[data-ovhf="sp:${CSS.escape(String(x.id))}"]`);if(s)s.innerHTML=ovHalf(x.v)});
+    const D=cocDB(sh),M=cocMov(sh),DG=dodgeOf(sh),put=(k,v,h)=>{const n=el.querySelector(`[data-ov="${k}"]`);if(n){if(h)n.innerHTML=v;else n.textContent=v}};
+    put('mov',M.mov);put('movn',M.pen?'나이 −'+M.pen:'');put('db',D.db==='0'?'없음':D.db);put('build',(D.build>0?'+':'')+D.build);
+    if(DG){put('dodge',DG.v);put('dodgehf',ovHalf(DG.v),1)}
+    const lk=sh.ab.find(x=>x.k==='LUCK'),lb=el.querySelector('[data-bar="luck"]');if(lk&&lb)lb.style.width=Math.max(0,Math.min(100,(+lk.v||0)/(+sh.luck0||99)*100))+'%';
+    const san=cocRes(sh,'이성'),sb=san&&el.querySelector(`.ovw [data-bar="${CSS.escape(String(san.id))}"]`);if(sb)sb.style.width=Math.max(0,Math.min(100,(+san.cur||0)/(cocSanMax(sh)||1)*100))+'%';
+  }
   if(kind==='coc'){const g=el.querySelector('.ab-grid');if(g&&g.querySelector('.ab.auto')){g.querySelectorAll('.ab.auto').forEach(x=>x.remove());g.insertAdjacentHTML('beforeend',cocAutoTiles(sh))}}
   const sum=summary(kind,sh),sa=el.querySelector('[data-sum="ab"]'),ss=el.querySelector('[data-sum="sk"]');
   if(sa)sa.innerHTML=sum.ab;if(ss)ss.innerHTML=sum.sk;
@@ -4751,10 +4922,11 @@ onSheet('input',e=>{
   else if(k==='pfm'){const t=sh.pf[+id];if(t)t.m=v.trim()===''?null:Math.max(0,toNum(v))}
   else if(k==='wp'){const j=id.indexOf(':'),wid=id.slice(0,j),fk=id.slice(j+1),x=(sh.wp||[]).find(z=>z.id===wid);if(x&&['name','dmg','rng','att','ammo','mal'].includes(fk)){x[fk]=fk==='mal'?(v.trim()===''?'':String(Math.max(0,Math.min(100,toNum(v))))):v.slice(0,40);const pv=SE.querySelector(`[data-wpprev="${CSS.escape(wid)}"]`);if(pv)pv.textContent=wpPrev(x,sh)}}
   else if(k==='mind')sh.mind=v.slice(0,60);
+  else if(k==='dodgeadj'&&e.target.closest('.adj')){sh.dodgeAdj=v.slice(0,6);const ad=e.target.closest('.adj'),DG=dodgeOf(sh);if(DG){ad.querySelector('.adj-v').textContent=DG.v;ad.querySelector('.adj-n').innerHTML=DG.raw?(DG.ok?(DG.set?'직접 지정':`기능치 ${DG.base} ${esc(DG.raw)}`):'<em class="db-bad">조정 값을 읽지 못했어요</em>'):`기능치 ${DG.base} 그대로`}}
   else if(k==='dodgeadj'){sh.dodgeAdj=v.slice(0,6);const cb=e.target.closest('.cb'),DG=dodgeOf(sh);if(cb&&DG){cb.querySelector('b').textContent=DG.v;
     cb.querySelectorAll('small').forEach((sm,i)=>{if(i)sm.remove();else sm.innerHTML=`${Math.floor(DG.v/2)} · ${Math.floor(DG.v/5)}${DG.raw?(DG.ok?` · ${DG.set?'직접 지정':'기능치 '+DG.base+' '+esc(DG.raw)}`:''):''}`});
     if(DG.raw&&!DG.ok)cb.querySelector('small').insertAdjacentHTML('afterend','<small><em class="db-bad">조정 값을 읽지 못했어요</em></small>')}}
-  else if(k==='dbadd'){sh.dbAdd=v.slice(0,20);(sh.wp||[]).forEach(x=>{const pv=SE.querySelector(`[data-wpprev="${CSS.escape(x.id)}"]`);if(pv)pv.textContent=wpPrev(x,sh)})}
+  else if(k==='dbadd'){sh.dbAdd=v.slice(0,20);{const ad=e.target.closest('.adj');if(ad){const D=cocDB(sh);ad.querySelector('.adj-v').textContent=D.db==='0'?'없음':D.db;ad.querySelector('.adj-n').innerHTML=D.add?(D.addOk?(D.set?`직접 지정 · 자동 ${D.base==='0'?'없음':esc(D.base)}`:`자동 ${D.base==='0'?'없음':esc(D.base)} · 추가 ${esc(D.add)}`):'<em class="db-bad">추가 값을 읽지 못했어요</em>'):`근력+크기 ${D.sum}로 자동 계산`}}(sh.wp||[]).forEach(x=>{const pv=SE.querySelector(`[data-wpprev="${CSS.escape(x.id)}"]`);if(pv)pv.textContent=wpPrev(x,sh)})}
   else if(k==='spl'||k==='spv'||k==='spb'){const x=(sh.sp||[]).find(z=>z.id===id);if(!x)return;if(k==='spl')x.label=v.slice(0,20);else x[k==='spv'?'v':'b']=toNum(v);
     const sm=SE.querySelector('[data-sum="sp"]');if(sm){const S=spSum(sh);sm.innerHTML=`특별 포인트 <b class="${S.pool&&S.used>S.pool?'over':''}">${S.used}</b> / ${S.pool||'—'}`}
     const row=e.target.closest('.sp-row');if(row){const sub=row.querySelector('.sk-sub');if(sub)sub.textContent=skSub(c.sheetKind,sh,x)}}
@@ -4780,7 +4952,7 @@ onSheet('change',e=>{
   if('xpsel' in e.target.dataset){const w=wins.get(sheetCid);if(w)w.st.xpSel=e.target.value;const pv=SE.querySelector('[data-xpprev]');if(pv)pv.textContent=xpPrevText(sheetOf(c),w);return}
   if(e.target.dataset.wpsk){const x=(sheetOf(c).wp||[]).find(z=>z.id===e.target.dataset.wpsk);if(x){x.skill=e.target.value;markSheet(c);renderSheet()}return}
   if(e.target.dataset.wpck){const [wid,fk]=e.target.dataset.wpck.split(':'),x=(sheetOf(c).wp||[]).find(z=>z.id===wid);if(x&&(fk==='db'||fk==='imp')){x[fk]=e.target.checked;markSheet(c);const pv=SE.querySelector(`[data-wpprev="${CSS.escape(wid)}"]`);if(pv)pv.textContent=wpPrev(x,sheetOf(c))}return}
-  if(e.target.dataset.sk==='kind'){c.sheetKind=e.target.value;skTab=null;if(sheetTab==='combat'&&c.sheetKind!=='coc')sheetTab='stat';sheetOf(c);markSheet(c);renderSheet();toast(`${SHEET_TPL[c.sheetKind].name} 시트로 바꿨어요. 다른 형식에 적은 값도 그대로 남아 있어요`);return}
+  if(e.target.dataset.sk==='kind'){c.sheetKind=e.target.value;skTab=null;if((sheetTab==='combat'||sheetTab==='sum')&&c.sheetKind!=='coc')sheetTab='stat';sheetOf(c);markSheet(c);renderSheet();toast(`${SHEET_TPL[c.sheetKind].name} 시트로 바꿨어요. 다른 형식에 적은 값도 그대로 남아 있어요`);return}
   if(e.target.dataset.sk==='era'){sheetOf(c).era=e.target.value;markSheet(c);renderSheet();return}
   if(e.target.dataset.sk==='rule'){sheetOf(c).rule=e.target.value;markSheet(c);renderSheet();return}
   if(e.target.dataset.pfk!=null){const sh=sheetOf(c),t=sh.pf[+e.target.dataset.pfk];if(t){t.k=e.target.value;markSheet(c);refreshDerived(c)}}

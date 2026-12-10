@@ -723,11 +723,11 @@ html.has-sys body{padding-top:38px}
 .sheet{container-type:inline-size}
 /* ---------- 한눈에 보기 ---------- */
 
-/* ---------- 방 화면: 위쪽 바 + (무대) + 채팅, 왼쪽 메뉴는 드롭다운 ---------- */
+/* ---------- 방 화면: 위쪽 바 + (스크린) + 채팅, 왼쪽 메뉴는 드롭다운 ---------- */
 .app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top" "main";gap:12px}
 .app>.top{grid-area:top;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);border-bottom:1px solid var(--line);min-width:0}
 .app>.main{grid-area:main}
-.app.stage-on{grid-template-columns:minmax(0,1fr) clamp(360px,31vw,500px)!important;grid-template-areas:"top top" "stage main"}
+.app.stage-on{grid-template-columns:minmax(0,1fr) var(--chat-w,clamp(360px,31vw,500px))!important;grid-template-areas:"top top" "stage main"}
 .app>.side-resize,.side .side-resize,.side-fold,.side-toggle{display:none!important}
 .menu-btn{display:inline-flex!important;align-items:center;gap:5px;width:auto!important;padding:0 11px;font-weight:600;font-size:13.5px;color:var(--ink)}
 .menu-btn .mb-c{font-size:10px;color:var(--muted);transition:transform .15s}
@@ -735,18 +735,45 @@ html.has-sys body{padding-top:38px}
 .menu-btn[aria-expanded="true"] .mb-c{transform:rotate(180deg)}
 .stage-btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
 @media (min-width:861px){
-  .app>.side{position:fixed;z-index:30;top:var(--dd-top,76px);left:var(--dd-left,24px);width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - var(--dd-top,76px) - 16px);
+  .app>.side{position:fixed;z-index:2300;top:var(--dd-top,76px);left:var(--dd-left,24px);width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - var(--dd-top,76px) - 16px);
     display:none;box-shadow:0 18px 50px rgba(30,20,60,.22);transform-origin:top left}
   .app>.side.open{display:flex;animation:ddIn .16s ease}
-  .scrim.show{display:block;position:fixed;inset:0;z-index:25;background:transparent}
+  .scrim.show{display:block;position:fixed;inset:0;z-index:2290;background:transparent}
 }
 @keyframes ddIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-/* 무대 */
+/* 스크린 */
 .stage{grid-area:stage;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-height:0;min-width:0;
   background-color:var(--sunk);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
 .stage[hidden]{display:none}
-.stg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:background-image .3s}
-.stage.has-bg{background-image:none}
+.stg-world{position:absolute;inset:0;transform:scale(var(--z,1));transform-origin:center;transition:transform .15s ease}
+.stg-world>.stg-card{z-index:1}.stg-world>.stg-bg{z-index:2}.stg-world>.stg-stands{z-index:3}
+.stg-bg{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none}
+.stg-zoom{position:absolute;right:10px;bottom:10px;z-index:5;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--sheet) 92%,transparent);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(30,20,60,.08)}
+.stg-zoom button{border:0;background:none;height:30px;min-width:30px;padding:0 8px;font-size:15px;color:var(--ink)}
+.stg-zoom #stgZv{font:600 11.5px var(--f-mono);min-width:48px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.stg-zoom button:hover{background:var(--accent-soft);color:var(--accent)}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.cs{position:relative}
+.cs-go{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:4px;border:1px solid var(--line);border-radius:9px;background:var(--sunk);cursor:pointer;text-align:left}
+.cs-go:hover{border-color:var(--accent);background:var(--accent-soft)}
+.cs-go img,.cs-t{width:100%;height:52px;object-fit:contain;border-radius:6px;background:var(--sheet)}
+.cs-t{display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--accent);overflow:hidden;padding:0 4px;text-align:center}
+.cs-go b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-x{position:absolute;top:2px;right:2px;width:18px;height:18px;border:0;border-radius:50%;background:rgba(20,18,28,.55);color:#fff;font-size:10px;line-height:18px;padding:0;opacity:0;transition:opacity .12s}
+.cs:hover .cs-x,.cs-x:focus{opacity:1}
+.cs-n{font:600 11px var(--f-mono);color:var(--muted)}
+.cs-name{flex:1 1 100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--sheet);color:var(--ink);font-size:12.5px;height:30px}
+.cs-name:focus{outline:none;border-color:var(--accent)}
+.stg-help code{font:11px var(--f-mono);background:var(--sunk);padding:1px 4px;border-radius:4px}
+.cr-box{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.cr-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.cr-h b{font-size:13px}
+.cr{border:1px solid var(--line);border-radius:10px;background:var(--sunk);padding:7px;display:flex;flex-direction:column;gap:6px}
+.cr-top,.cr-mid,.cr-bot{display:flex;align-items:center;gap:6px}
+.cr select,.cr input:not([type=checkbox]){min-width:0;flex:1;border:1px solid var(--line);border-radius:7px;background:var(--sheet);color:var(--ink);font-size:12px;padding:4px 6px;height:28px}
+.cr select:focus,.cr input:focus{outline:none;border-color:var(--accent)}
+.cr .x{opacity:1;flex:none}.cr .btn.sm{flex:none;padding:0 8px;height:28px}
+.stg-th.sq{border-radius:6px;object-fit:cover;width:28px;height:28px;font-size:9px}
+.stg-f input[type=range]{padding:0;border:0;accent-color:var(--accent)}
 .stg-stands{position:absolute;left:0;right:0;bottom:0;top:12%;display:flex;justify-content:center;align-items:flex-end;gap:2%;padding:0 4%;pointer-events:none}
 .stg-stand{margin:0;position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 1 auto;min-width:0;transition:filter .25s,transform .25s,opacity .25s;animation:standIn .35s ease}
 .stg-stand img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
@@ -754,7 +781,7 @@ html.has-sys body{padding-top:38px}
 .stg-stand.dim{filter:brightness(.62) saturate(.8);transform:scale(.97)}
 .stg-stand.focus{z-index:2;transform:scale(1.02)}
 @keyframes standIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.stg-card{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:rgba(20,18,28,.18);animation:standIn .35s ease}
+.stg-card{position:absolute;inset:0;display:grid;place-items:center;padding:24px;animation:standIn .35s ease}
 .stg-card[hidden]{display:none}
 .stg-card-in{width:min(560px,92%);background:var(--sheet);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(30,20,60,.28)}
 .stg-card-img{aspect-ratio:16/8;background-size:cover;background-position:center}
@@ -773,6 +800,17 @@ html.has-sys body{padding-top:38px}
 .stg-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;margin:0;color:var(--muted);font-size:13.5px;line-height:1.8;pointer-events:none}
 .stg-empty[hidden]{display:none}
 .app.stage-on .composer .hint{display:none}
+.chat-resize{display:none;position:absolute;left:0;top:0;bottom:0;width:8px;cursor:ew-resize;z-index:8}
+.chat-resize::after{content:"";position:absolute;left:2px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:var(--line);opacity:0;transition:opacity .15s}
+.chat-resize:hover::after,.chat-resize.on::after{opacity:1;background:var(--accent)}
+@media (min-width:861px){.app.stage-on .chat-resize{display:block}}
+.comp-resize{position:absolute;left:0;right:0;top:-5px;height:10px;cursor:ns-resize;z-index:6;display:flex;justify-content:center;align-items:center}
+.comp-resize i{width:40px;height:4px;border-radius:4px;background:var(--line);opacity:.7;transition:background .15s,opacity .15s}
+.comp-resize:hover i,.comp-resize.on i{background:var(--accent);opacity:1}
+html.resizing,html.resizing *{user-select:none!important}
+.composer.sized{height:var(--comp-h);overflow-y:auto;flex:none}
+.composer.sized>.box{flex:1 0 auto;display:flex;flex-direction:column;min-height:120px}
+.composer.sized #msg{flex:1;max-height:none;height:auto}
 .stg-tools{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:5}
 .stg-tools button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--sheet) 92%,transparent);backdrop-filter:blur(6px);font-size:12.5px;font-weight:600;color:var(--ink);box-shadow:0 2px 8px rgba(30,20,60,.08)}
 .stg-tools button:hover,.stg-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
@@ -816,11 +854,16 @@ html.has-sys body{padding-top:38px}
 #side [data-fold]>.sec-h{margin:0 0 6px;padding:0 4px}
 #side [data-fold]>.sec-h h2{font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:700}
 #side [data-fold]{padding:10px 0 8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.dd-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.chars-win .chars-sec{padding:0;border:0}
+.chars-win .chars-sec>.sec-h{margin:0 0 8px;padding:0}
+.chars-win .chars-sec>.sec-h h2{display:none}
+.chars-win .chars-sec>.sec-h{justify-content:flex-end}
+.chars-win .chars-sec>:not(.sec-h){margin:0}
+.dd-links{display:grid;grid-template-columns:1fr;gap:6px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .dd-links button{height:34px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
 .dd-links button:hover,.dd-links button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .dd-links button[hidden]{display:none}.dd-links:has(#ddSetBtn[hidden]){grid-template-columns:1fr}
-.dd-sub{position:fixed;z-index:31;width:min(340px,calc(100vw - 24px));display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 50px rgba(30,20,60,.22);animation:ddIn .16s ease;overflow:hidden}
+.dd-sub{position:fixed;z-index:2310;width:min(340px,calc(100vw - 24px));display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 50px rgba(30,20,60,.22);animation:ddIn .16s ease;overflow:hidden}
 .dd-sub[hidden]{display:none}
 .dd-sub-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
 .dd-sub-h b{font-size:14px}.dd-sub-h .x{opacity:1}
@@ -829,7 +872,7 @@ html.has-sys body{padding-top:38px}
 .dd-sub-b .sec-h{margin-bottom:8px}
 .dd-sub-b .sec-h h2{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}
 .dd-sub-b .cheat{font-size:12px}
-@media (max-width:860px){.dd-sub{inset:12px;width:auto;z-index:40;max-height:none}}
+@media (max-width:860px){.dd-sub{inset:12px;width:auto;z-index:2400;max-height:none}}
 #side .dd-code{margin:2px 0 6px}
 #side .codebox{padding:6px 6px 6px 12px;border-radius:10px;gap:8px}
 #side .code-k{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
@@ -1668,7 +1711,7 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
       <input class="room-name" id="roomName" aria-label="세션 이름" maxlength="40">
       <div class="top-actions">
         <button class="mail-btn" hidden aria-label="우편함" title="우편함">📮<span class="mail-badge" hidden></span></button>
-        <button class="btn stage-btn" id="stageBtn" aria-pressed="false" title="무대 보기 켜기/끄기 · 켜면 배경·스탠딩·세션 카드·컷인이 크게 보여요">🎭 <span>무대</span></button>
+        <button class="btn stage-btn" id="stageBtn" aria-pressed="false" title="스크린 켜기/끄기 · 켜면 세션 카드·배경·스탠딩·컷인이 크게 보여요">🎬 <span>스크린</span></button>
         <button class="theme-btn" aria-label="화면 밝기 바꾸기">☾</button>
         <select class="pill status-sel" id="statusSel" aria-label="세션 상태">
           <option value="live">진행 중</option><option value="paused">중단</option><option value="ended">종료</option>
@@ -1683,11 +1726,14 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
         </div>
       </div>
     </header>
-  <section class="stage" id="stage" hidden aria-label="무대">
-    <div class="stg-bg" id="stgBg"></div>
-    <div class="stg-stands" id="stgStands"></div>
-    <div class="stg-card" id="stgCard" hidden></div>
+  <section class="stage" id="stage" hidden aria-label="스크린">
+    <div class="stg-world" id="stgWorld">
+      <div class="stg-card" id="stgCard" hidden></div>
+      <div class="stg-bg" id="stgBg"></div>
+      <div class="stg-stands" id="stgStands"></div>
+    </div>
     <div class="stg-cut" id="stgCut" hidden></div>
+    <div class="stg-zoom" id="stgZoom" aria-label="스크린 확대·축소"><button type="button" data-z="-" aria-label="축소" title="축소 (Ctrl+휠)">−</button><button type="button" data-z="0" id="stgZv" title="원래 크기로">100%</button><button type="button" data-z="+" aria-label="확대" title="확대 (Ctrl+휠)">+</button></div>
     <p class="stg-empty" id="stgEmpty" hidden></p>
     <div class="stg-tools" id="stgTools"></div>
     <div class="stg-pop" id="stgPop" hidden></div>
@@ -1801,6 +1847,7 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
   <div class="scrim" id="scrim"></div>
 
   <main class="main" id="roomMain">
+    <div class="chat-resize" id="chatResize" role="separator" aria-orientation="vertical" aria-label="채팅 칸 너비 조절" title="좌우로 끌어 채팅 너비 조절 · 두 번 누르면 원래대로"></div>
 
     <div class="room-notice" id="roomNotice" hidden></div>
     <button class="notice-pill" id="noticePill" hidden title="방 공지 다시 보기">📢 공지</button>
@@ -1809,13 +1856,14 @@ html.in-room .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top,0px))}
     <div class="log ooc-log" id="oocLog" aria-live="polite" hidden></div>
 
     <div class="composer" id="composer">
+      <div class="comp-resize" id="compResize" role="separator" aria-orientation="horizontal" aria-label="입력 칸 높이 조절" title="위아래로 끌어 입력 칸 높이 조절 · 두 번 누르면 원래대로"><i></i></div>
       <div class="mac-bar" id="macBar" hidden></div>
       <div class="ctl-row">
         <div class="speakers" id="speakers"></div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <button class="np-pill" id="npPill" hidden></button>
         <div class="df-step" id="dfStep" title="판정 난이도 · 다음 1d100 판정에 적용돼요"><button type="button" class="df-val" id="dfVal" aria-label="판정 난이도 바꾸기">🎯 일반</button><button type="button" class="bp-pin" id="dfPin" aria-pressed="false" title="굴린 뒤에도 난이도 유지하기">📌</button></div>
-        <div class="bp-step" id="bpStep" title="CoC 보너스·패널티 주사위 · 다음 1d100 판정에 적용돼요"><button type="button" data-bp="-1" aria-label="패널티 하나 더">−</button><button type="button" class="bp-val" id="bpVal" title="누르면 보정 없음으로" aria-label="보정 초기화">🎲 보정 없음</button><button type="button" data-bp="1" aria-label="보너스 하나 더">＋</button><button type="button" class="bp-pin" id="bpPin" aria-pressed="false" title="굴린 뒤에도 보정 유지하기">📌</button></div><div class="tool-btns"><button class="btn sm" id="macBtn" title="매크로 · 자주 쓰는 명령어를 버튼 하나로" aria-label="매크로">⚡<span class="tl"> 매크로</span></button><button class="btn sm" id="memoBtn" title="나만 보는 메모 (방장도 볼 수 없어요)" aria-label="내 메모">📝<span class="tl"> 메모</span></button><button class="btn sm" id="galBtn" title="방장이 띄운 이미지 모아보기" aria-label="이미지 모아보기">🖼<span class="tl"> 이미지</span></button><button class="btn sm" id="bgmBtn" title="플레이리스트" aria-label="플레이리스트">🎵<span class="tl"> 음악</span></button><button class="btn sm" id="sheetBtn" title="지금 고른 인물의 캐릭터 시트" aria-label="캐릭터 시트">📜<span class="tl"> 시트</span></button></div>
+        <div class="bp-step" id="bpStep" title="CoC 보너스·패널티 주사위 · 다음 1d100 판정에 적용돼요"><button type="button" data-bp="-1" aria-label="패널티 하나 더">−</button><button type="button" class="bp-val" id="bpVal" title="누르면 보정 없음으로" aria-label="보정 초기화">🎲 보정 없음</button><button type="button" data-bp="1" aria-label="보너스 하나 더">＋</button><button type="button" class="bp-pin" id="bpPin" aria-pressed="false" title="굴린 뒤에도 보정 유지하기">📌</button></div><div class="tool-btns"><button class="btn sm" id="charsBtn" title="캐릭터 목록 창 · 원하는 곳에 끌어다 둘 수 있어요" aria-label="캐릭터 목록">👥<span class="tl"> 캐릭터</span></button><button class="btn sm" id="macBtn" title="매크로 · 자주 쓰는 명령어를 버튼 하나로" aria-label="매크로">⚡<span class="tl"> 매크로</span></button><button class="btn sm" id="memoBtn" title="나만 보는 메모 (방장도 볼 수 없어요)" aria-label="내 메모">📝<span class="tl"> 메모</span></button><button class="btn sm" id="galBtn" title="방장이 띄운 이미지 모아보기" aria-label="이미지 모아보기">🖼<span class="tl"> 이미지</span></button><button class="btn sm" id="bgmBtn" title="플레이리스트" aria-label="플레이리스트">🎵<span class="tl"> 음악</span></button><button class="btn sm" id="sheetBtn" title="지금 고른 인물의 캐릭터 시트" aria-label="캐릭터 시트">📜<span class="tl"> 시트</span></button></div>
         <div class="seg" id="modes">
           <button data-mode="say">대사</button><button data-mode="narr">지문</button><button data-mode="whisper">귓속말</button>
         </div>
@@ -1925,7 +1973,7 @@ const FIREBASE_CONFIG = {
   appId: "1:408083328859:web:3856e1b16e84eff45a747e",
   measurementId: "G-KHGVNGNGN5"
 };
-const BUILD_ID = '20261210033429'; // 배포 파일을 만들 때마다 바뀌는 번호예요
+const BUILD_ID = '20261210200338'; // 배포 파일을 만들 때마다 바뀌는 번호예요
 /* 다른 사이트가 이 사이트를 몰래 틀 안에 넣어 클릭을 유도하지 못하게 막아요 (배포 사이트에서만) */
 if(FIREBASE_CONFIG&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch(e){}}
 
@@ -2989,7 +3037,7 @@ $('#pfDelForm').addEventListener('submit',async e=>{
 });
 
 /* ---------------- Room ---------------- */
-function closeRoom(){stgTab=null;stgSeenCut=null;$('#roomView').classList.remove('stage-on');$('#stage').hidden=true;typingStop();typList=[];AVS={};flushMemo();if(roomId&&B&&B.flushRoomMeta)B.flushRoomMeta(roomId);if(unsubMsgs){unsubMsgs();unsubMsgs=null}lastLogHTML='';OOC=[];chTab='main';memoText=null;msgEdit=null;closeAllSheets();bgmStop();shows=[];tracks=[];unsubRoom.forEach(f=>f());unsubRoom=[];roomId=null;R=null;M=[];MP=[];MW=[];CH=[];lastCount=0;pendingImg=null;showAttach()}
+function closeRoom(){stgTab=null;stgSeenCut=null;cutSeenMsg=null;$('#roomView').classList.remove('stage-on');$('#stage').hidden=true;typingStop();typList=[];AVS={};flushMemo();if(roomId&&B&&B.flushRoomMeta)B.flushRoomMeta(roomId);if(unsubMsgs){unsubMsgs();unsubMsgs=null}lastLogHTML='';OOC=[];chTab='main';memoText=null;msgEdit=null;closeAllSheets();bgmStop();shows=[];tracks=[];unsubRoom.forEach(f=>f());unsubRoom=[];roomId=null;R=null;M=[];MP=[];MW=[];CH=[];lastCount=0;pendingImg=null;showAttach()}
 function openRoom(id){
   if(roomId===id)return;
   closeRoom();roomId=id;$('#gateView').hidden=true;
@@ -3067,16 +3115,16 @@ function setCharKind(k){charKind=k;$$('#charKindSeg [data-kind]').forEach(b=>b.s
 const speaker=()=>R.chars.find(c=>c.id===speakerId&&ownerOf(c)===me.uid);
 function fixSpeaker(){const m=mine();if(!m.some(c=>c.id===speakerId))speakerId=((m.find(c=>!c.gm)||m[0])||{}).id||null}
 
-/* ================= 무대: 배경 · 스탠딩 · 세션 카드 · 컷인 =================
+/* ================= 스크린: 세션 카드 · 배경 · 스탠딩 · 컷인 =================
    방 정보의 stage 칸에 이미지 번호만 저장하고, 이미지는 인장 저장소에 올려요.
-   무대 보기는 사람마다 켜고 끌 수 있어요 (켜면 무대가 크게, 끄면 채팅만 크게). */
+   스크린은 사람마다 켜고 끌 수 있어요 (켜면 스크린이 크게, 끄면 채팅만 크게). */
 let stgTab=null,stgSeenCut=null,stgCutT=null,stgFocus=null;
 const stageOf=()=>(R&&R.stage)||{};
 function stageHasContent(){const S=stageOf();return !!(S.bg||(S.card&&S.card.on)||Object.values(S.stand||{}).some(x=>x&&x.on&&x.img))}
 function stageOn(){const v=lsGet('bt-stage');return v==null?(innerWidth>860&&stageHasContent()):v===true}
 function setPath(o,path,val){const ks=path.split('.');let t=o;for(let i=0;i<ks.length-1;i++){t=t[ks[i]]=(t[ks[i]]&&typeof t[ks[i]]==='object')?t[ks[i]]:{}}if(val==null)delete t[ks[ks.length-1]];else t[ks[ks.length-1]]=val}
 function stageSet(path,val){if(!R)return;R.stage=R.stage||{};setPath(R.stage,path,val);
-  B.updateRoom(roomId,{['stage.'+path]:val==null?null:val}).catch(()=>toast('무대를 저장하지 못했어요. 연결을 확인해 주세요'));renderStage()}
+  B.updateRoom(roomId,{['stage.'+path]:val==null?null:val}).catch(()=>toast('스크린을 저장하지 못했어요. 연결을 확인해 주세요'));renderStage()}
 /* 투명 배경을 살리는 압축 (스탠딩·컷인용): webp → png */
 async function compressAlpha(file,maxSide,maxChars){
   const img=await loadImage(file);let side=maxSide,q=.9,out='';
@@ -3087,7 +3135,7 @@ async function compressAlpha(file,maxSide,maxChars){
   return out.length<=maxChars?out:null}
 async function stageUpload(file,alpha,cid){
   if(!file||!/^image\//.test(file.type)){toast('이미지 파일만 올릴 수 있어요');return null}
-  let data=null;try{data=alpha?await compressAlpha(file,1200,900000):await compress(file,1800,900000)}catch(e){}
+  let data=null;try{data=alpha?await compressAlpha(file,alpha===2?1800:1200,900000):await compress(file,1800,900000)}catch(e){}
   if(!data){toast('이미지를 읽지 못했어요. 다른 파일을 골라 주세요');return null}
   try{const k=await B.saveAvatar(roomId,data,cid||'');AVS[k]=data;return k}catch(e){toast('이미지를 올리지 못했어요. '+errText(e));return null}}
 function stagePick(alpha,cid,cb){const inp=hiddenInput('stgFile','image/*');inp.onchange=async()=>{const f=inp.files[0];inp.value='';if(!f)return;toast('이미지를 올리는 중이에요…');const k=await stageUpload(f,alpha,cid);if(k)cb(k)};inp.click()}
@@ -3099,19 +3147,20 @@ function applyStageLayout(){
 function renderStage(){
   applyStageLayout();if(!R||!stageOn())return;
   const S=stageOf(),gm=isGM(),bg=stImg(S.bg),card=S.card||{};
-  $('#stgBg').style.backgroundImage=bg?`url("${bg}")`:'';$('#stage').classList.toggle('has-bg',!!bg);
+  // 레이어(아래→위): 세션 카드 · 배경 · 스탠딩 · 컷인
+  $('#stgBg').style.backgroundImage=bg?`url("${bg}")`:'';$('#stgBg').style.opacity=bg?String(S.bgOp==null?1:S.bgOp):'';stgZoomApply();
   // 스탠딩: 켠 순서대로 왼쪽부터, 마지막에 말한 캐릭터를 앞으로
   const last=[...M].reverse().find(m=>m.cid&&(m.type==='say'||m.type==='narr'||m.type==='dice'));stgFocus=last?last.cid:null;
   const st=Object.entries(S.stand||{}).filter(([cid,x])=>x&&x.on&&x.img&&AVS[x.img]&&R.chars.some(c=>c.id===cid)).sort((a,b)=>(a[1].ord||0)-(b[1].ord||0));
   const showCard=!!card.on;
-  setHTML($('#stgStands'),showCard?'':st.map(([cid,x])=>{const c=R.chars.find(v=>v.id===cid);return `<figure class="stg-stand${cid===stgFocus?' focus':''}${st.length>1&&stgFocus&&cid!==stgFocus?' dim':''}"><img src="${stImg(x.img)}" alt="${esc(c.name)}"><figcaption style="--cc:${safeColor(c.color)}">${esc(c.name)}</figcaption></figure>`}).join(''));
+  setHTML($('#stgStands'),st.map(([cid,x])=>{const c=R.chars.find(v=>v.id===cid);return `<figure class="stg-stand${cid===stgFocus?' focus':''}${st.length>1&&stgFocus&&cid!==stgFocus?' dim':''}"><img src="${stImg(x.img)}" alt="${esc(c.name)}"><figcaption style="--cc:${safeColor(c.color)}">${esc(c.name)}</figcaption></figure>`}).join(''));
   const ci=stImg(card.img)||(card.img===''?'':(R.cover?safeImg(R.cover):''));
   $('#stgCard').hidden=!showCard;
   if(showCard)setHTML($('#stgCard'),`<div class="stg-card-in">${ci?`<div class="stg-card-img" style="background-image:url('${ci}')"></div>`:''}<div class="stg-card-txt"><small>SESSION</small><h2>${esc(card.title||R.name||'')}</h2>${card.sub?`<p>${esc(card.sub)}</p>`:''}${card.note?`<p class="stg-card-note">${esc(card.note)}</p>`:''}</div></div>`);
   const empty=!bg&&!showCard&&!st.length;$('#stgEmpty').hidden=!empty;
-  if(empty)$('#stgEmpty').innerHTML=gm?'무대가 비어 있어요.<br>왼쪽 위 버튼으로 배경·스탠딩·세션 카드를 올려 보세요.':'아직 무대가 비어 있어요.<br>🧍 스탠딩에서 내 캐릭터 그림을 올릴 수 있어요.';
+  if(empty)$('#stgEmpty').innerHTML=gm?'스크린이 비어 있어요.<br>왼쪽 위 버튼으로 세션 카드·배경·스탠딩을 올려 보세요.':'아직 스크린이 비어 있어요.<br>🧍 스탠딩에서 내 캐릭터 그림을 올릴 수 있어요.';
   const mine=R.chars.some(c=>canEdit(c));
-  const tools=[...(gm?[['bg','🖼','배경'],['card','🎴','세션 카드']]:[]),...(mine?[['stand','🧍','스탠딩']]:[]),...(gm?[['cut','✨','컷인']]:[])];
+  const tools=[...(gm?[['card','🎴','세션 카드'],['bg','🖼','배경']]:[]),...(mine?[['stand','🧍','스탠딩']]:[]),...(gm?[['cut','✨','컷인']]:[])];
   setHTML($('#stgTools'),tools.map(([k,i,l])=>`<button type="button" data-stgtab="${k}" aria-pressed="${stgTab===k}" title="${l}">${i}<span>${l}</span></button>`).join('')+(gm&&showCard?'<span class="stg-live">세션 카드 표시 중</span>':''));
   renderStagePop();playCut();
 }
@@ -3126,37 +3175,80 @@ function renderStagePop(){
   let h='';
   if(stgTab==='bg')h=`<div class="stg-ph"><b>🖼 배경</b><button class="x" data-stgclose aria-label="닫기">✕</button></div>
     <div class="stg-row">${thumb(S.bg,'배경')}<div class="stg-acts"><button class="btn sm primary" data-stg="bgpick">${S.bg?'바꾸기':'이미지 올리기'}</button>${S.bg?'<button class="btn sm" data-stg="bgdel">빼기</button>':''}</div></div>
-    <p class="stg-help">모두의 무대 뒤에 깔려요. 가로로 긴 그림이 잘 어울려요.</p>`;
+    ${S.bg?`<label class="stg-f"><span>투명도 <b data-stgopv>${Math.round((S.bgOp==null?1:S.bgOp)*100)}%</b></span><input type="range" min="10" max="100" step="5" data-stgr="bgOp" value="${Math.round((S.bgOp==null?1:S.bgOp)*100)}"></label>`:''}
+    <p class="stg-help">세션 카드 위, 스탠딩 아래에 깔려요. 투명도를 낮추거나 배경이 투명한 PNG를 쓰면 아래 세션 카드가 함께 보여요.</p>`;
   else if(stgTab==='card')h=`<div class="stg-ph"><b>🎴 세션 카드</b><button class="x" data-stgclose aria-label="닫기">✕</button></div>
-    <label class="stg-sw"><input type="checkbox" data-stg="cardon"${card.on?' checked':''}><span>무대에 세션 카드만 띄우기</span></label>
+    <label class="stg-sw"><input type="checkbox" data-stg="cardon"${card.on?' checked':''}><span>세션 카드 띄우기</span></label>
     <label class="stg-f"><span>제목</span><input data-stgf="card.title" value="${esc(card.title||'')}" maxlength="40" placeholder="${esc(R.name||'세션 이름')}"></label>
     <label class="stg-f"><span>부제</span><input data-stgf="card.sub" value="${esc(card.sub||'')}" maxlength="60" placeholder="예: CoC 7th · KP 지엠"></label>
     <label class="stg-f"><span>한 줄 안내</span><input data-stgf="card.note" value="${esc(card.note||'')}" maxlength="60" placeholder="예: 잠시 후 시작해요"></label>
     <div class="stg-row">${card.img?thumb(card.img,'카드 이미지'):(R.cover&&card.img!==''?`<img class="stg-th" src="${safeImg(R.cover)}" alt="대표 이미지">`:'<span class="stg-th none">없음</span>')}<div class="stg-acts"><button class="btn sm" data-stg="cardpick">이미지 ${card.img?'바꾸기':'올리기'}</button>${card.img||(R.cover&&card.img!=='')?'<button class="btn sm" data-stg="carddel">빼기</button>':''}</div></div>
-    <p class="stg-help">켜 두면 배경 위에 카드만 보이고 스탠딩은 잠시 숨어요. 이미지를 안 고르면 방 대표 이미지를 써요.</p>`;
+    <p class="stg-help">맨 아래 레이어예요. 위에 배경·스탠딩을 함께 띄울 수 있어요. 이미지를 안 고르면 방 대표 이미지를 써요.</p>`;
   else if(stgTab==='stand'){const list=R.chars.filter(c=>gm||canEdit(c));
     h=`<div class="stg-ph"><b>🧍 스탠딩</b><button class="x" data-stgclose aria-label="닫기">✕</button></div>
     <div class="stg-list">${list.map(c=>{const x=(S.stand||{})[c.id]||{};return `<div class="stg-item">${x.img&&AVS[x.img]?`<img class="stg-th sm" src="${stImg(x.img)}" alt="">`:`${dot(c)}`}<b>${esc(c.name)}</b>
-      <span class="stg-acts">${canEdit(c)||gm?`<button class="btn sm" data-stg="standpick" data-cid="${esc(c.id)}">${x.img?'바꾸기':'그림 올리기'}</button>${x.img?`<label class="stg-tg" title="무대에 보이기"><input type="checkbox" data-stg="standon" data-cid="${esc(c.id)}"${x.on?' checked':''}><i></i></label>`:''}`:''}</span></div>`}).join('')||'<p class="stg-help">스탠딩을 올릴 캐릭터가 없어요.</p>'}</div>
-    <p class="stg-help">배경이 투명한 PNG를 올리면 예쁘게 서 있어요. 켠 캐릭터만 무대에 나오고, 마지막에 말한 캐릭터가 앞으로 나와요.</p>`}
+      <span class="stg-acts">${canEdit(c)||gm?`<button class="btn sm" data-stg="standpick" data-cid="${esc(c.id)}">${x.img?'바꾸기':'그림 올리기'}</button>${x.img?`<label class="stg-tg" title="스크린에 보이기"><input type="checkbox" data-stg="standon" data-cid="${esc(c.id)}"${x.on?' checked':''}><i></i></label>`:''}`:''}</span></div>`}).join('')||'<p class="stg-help">스탠딩을 올릴 캐릭터가 없어요.</p>'}</div>
+    <p class="stg-help">배경이 투명한 PNG를 올리면 예쁘게 서 있어요. 켠 캐릭터만 스크린에 나오고, 마지막에 말한 캐릭터가 앞으로 나와요.</p>`}
   else if(stgTab==='cut')h=`<div class="stg-ph"><b>✨ 컷인</b><button class="x" data-stgclose aria-label="닫기">✕</button></div>
     <label class="stg-f"><span>함께 띄울 글 (선택)</span><input id="stgCutText" maxlength="40" placeholder="예: 그때, 문이 열렸다"></label>
-    <div class="stg-acts"><button class="btn sm primary" data-stg="cutpick">이미지 골라 컷인 보내기</button><button class="btn sm" data-stg="cuttext">글만 보내기</button>${S.cut&&S.cut.img?'<button class="btn sm" data-stg="cutagain">방금 컷인 다시</button>':''}</div>
-    <p class="stg-help">무대를 켜 둔 모두에게 3초 동안 크게 지나가요.</p>`;
+    <div class="stg-acts"><button class="btn sm primary" data-stg="cutpick">이미지 골라 컷인 보내기</button><button class="btn sm" data-stg="cuttext">글만 보내기</button>${S.cut&&(S.cut.img||S.cut.text)?'<button class="btn sm" data-stg="cutagain">방금 컷인 다시</button>':''}</div>
+    <div class="stg-acts"><input id="stgSlotName" class="cs-name" maxlength="12" placeholder="슬롯 이름 (예: 등장)"><button class="btn sm" data-stg="cssave" title="이미지를 골라 슬롯에 저장해요 (보내지는 않아요)">이미지로 저장</button><button class="btn sm" data-stg="cssavet" title="위에 적은 글만 슬롯에 저장해요">글만 저장</button>${S.cut&&(S.cut.img||S.cut.text)?'<button class="btn sm" data-stg="cssavelast">방금 컷인 저장</button>':''}</div>
+    <p class="stg-help">스크린을 켜 둔 모두에게 3초 동안 가장 위로 크게 지나가요.</p>
+    <div class="cr-box">${cutSlotsHTML()}</div>
+    <div class="cr-box">${cutRulesHTML()}</div>`;
   setHTML(p,h);
 }
 function playCut(){
   const c=stageOf().cut;if(!c||!c.id||c.id===stgSeenCut)return;
-  const fresh=srvNow()-(c.at||0)<12000;stgSeenCut=c.id;if(!fresh)return;
+  const fresh=srvNow()-(c.at||0)<12000;stgSeenCut=c.id;if(!fresh)return;showCut(c)}
+function showCut(c){if(!R||!stageOn())return;
   const el=$('#stgCut');el.innerHTML=`<div class="stg-cut-in">${c.img&&AVS[c.img]?`<img src="${stImg(c.img)}" alt="">`:''}${c.text?`<p>${esc(c.text)}</p>`:''}</div>`;
   el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(stgCutT);stgCutT=setTimeout(()=>{el.hidden=true;el.classList.remove('go')},3300)}
+/* ---- 주사위 결과 → 컷인 연결 ----
+   방장이 정한 규칙(결과 · 캐릭터 · 기능 이름)에 맞는 주사위가 새로 굴러오면, 보는 사람 화면에서 바로 컷인이 지나가요.
+   위에 있는 규칙이 먼저예요. 규칙은 방 정보에 함께 저장돼요. */
+const CUT_WHEN=[['crit','대성공'],['ext','극단적 성공 이상'],['hard','어려운 성공 이상'],['succ','성공 이상'],['fail','실패 (대실패 포함)'],['fumble','대실패'],['any','결과 상관없이']];
+const VLV={'대성공':4,'극단적 성공':3,'어려운 성공':2,'성공':1,'실패':0,'대실패':-1,'고장':-1};
+function cutWhenOk(w,v){const lv=VLV[v];if(w==='any')return true;if(lv==null)return false;
+  return w==='crit'?lv===4:w==='ext'?lv>=3:w==='hard'?lv>=2:w==='succ'?lv>=1:w==='fail'?lv<=0:w==='fumble'?lv===-1:false}
+const cutRules=()=>Array.isArray(stageOf().cutRules)?stageOf().cutRules:[];
+function cutRuleFor(m){if(m.type!=='dice')return null;
+  return cutRules().find(r=>r&&r.on!==false&&(r.img||r.text)&&cutWhenOk(r.when||'crit',m.verdict||'')&&(!r.cid||r.cid===m.cid)&&(!r.sk||String(m.label||'').includes(r.sk)))||null}
+let cutSeenMsg=null;
+function diceCutCheck(){
+  if(!R)return;const ids=new Set(M.map(m=>m.id));
+  if(!cutSeenMsg){cutSeenMsg=ids;return}  // 방에 들어왔을 때 이미 있던 로그는 다시 틀지 않아요
+  const fresh=M.filter(m=>!cutSeenMsg.has(m.id)&&m.type==='dice'&&Math.abs(srvNow()-(m.ct||0))<20000);cutSeenMsg=ids;
+  const last=fresh.reverse().map(m=>[m,cutRuleFor(m)]).find(x=>x[1]);
+  if(last){const r=last[1],m=last[0];showCut({img:r.img,text:(r.text||'').replace(/\{이름\}/g,m.name||'').replace(/\{결과\}/g,m.verdict||'').replace(/\{기능\}/g,m.label||'')})}}
+/* ---- 컷인 슬롯: 저장해 두고 눌러서(또는 /컷인 이름) 바로 보내요 ---- */
+const cutSlots=()=>Array.isArray(stageOf().cutSlots)?stageOf().cutSlots.filter(x=>x&&x.id):[];
+function saveCutSlots(list){stageSet('cutSlots',list.slice(0,24))}
+function cutSlotsHTML(){const sl=cutSlots();
+  return `<div class="cr-h"><b>💾 저장한 컷인</b><span class="cs-n">${sl.length}/24</span></div>
+  ${sl.length?`<div class="cs-grid">${sl.map((x,i)=>`<div class="cs" data-cs="${esc(x.id)}"><button class="cs-go" data-stg="csgo" title="눌러서 보내기 · /컷인 ${esc(x.name)}">${x.img&&AVS[x.img]?`<img src="${stImg(x.img)}" alt="">`:`<span class="cs-t">${esc((x.text||'').slice(0,8)||'글')}</span>`}<b>${i+1}. ${esc(x.name)}</b></button><button class="cs-x" data-stg="csdel" title="지우기" aria-label="지우기">✕</button></div>`).join('')}</div>
+    <p class="stg-help">눌러서 바로 보내요. 채팅에 <code>/컷인 이름</code>이나 <code>/컷인 번호</code>를 쓰면 같아요 — ⚡ 매크로에 넣으면 버튼 하나로 쓸 수 있어요.</p>`
+  :'<p class="stg-help">위에서 이미지·글을 정하고 ‘슬롯에 저장’을 누르면 여기에 모여요.</p>'}`}
+function saveCutRules(list){stageSet('cutRules',list.slice(0,20))}
+function cutRulesHTML(){const rs=cutRules();
+  const charOpt=sel=>`<option value="">모든 캐릭터</option>`+R.chars.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('');
+  return `<div class="cr-h"><b>🎲 주사위 결과로 자동 컷인</b><button class="btn sm" data-stg="cradd">+ 연결 추가</button></div>
+  ${rs.length?rs.map((r,i)=>`<div class="cr" data-cr="${esc(r.id)}">
+    <div class="cr-top"><label class="stg-tg" title="켜기/끄기"><input type="checkbox" data-crf="on"${r.on!==false?' checked':''}><i></i></label>
+      <select data-crf="when" aria-label="결과">${CUT_WHEN.map(([k,l])=>`<option value="${k}"${(r.when||'crit')===k?' selected':''}>${l}</option>`).join('')}</select>
+      <button class="x" data-stg="crdel" title="지우기" aria-label="지우기">✕</button></div>
+    <div class="cr-mid"><select data-crf="cid" aria-label="캐릭터">${charOpt(r.cid||'')}</select><input data-crf="sk" value="${esc(r.sk||'')}" maxlength="20" placeholder="기능 이름 (비우면 전부)" aria-label="기능 이름"></div>
+    <div class="cr-bot">${r.img&&AVS[r.img]?`<img class="stg-th sm sq" src="${stImg(r.img)}" alt="">`:'<span class="stg-th sm sq none">없음</span>'}<input data-crf="text" value="${esc(r.text||'')}" maxlength="40" placeholder="글 (예: {이름}의 {결과}!)" aria-label="컷인 글">
+      <button class="btn sm" data-stg="crimg">${r.img?'바꾸기':'이미지'}</button><button class="btn sm" data-stg="crtest" title="나만 미리 보기">▶</button></div>
+  </div>`).join(''):'<p class="stg-help">예: ‘대성공’이면 반짝이는 그림, ‘대실패’면 금이 간 그림이 자동으로 지나가게 할 수 있어요.</p>'}
+  ${rs.length?'<p class="stg-help">위에 있는 연결이 먼저예요. 글에 {이름} {결과} {기능}을 쓰면 굴린 내용으로 바뀌어요. 스크린을 켜 둔 사람에게만 보여요.</p>':''}`}
 function sendCut(img,text){if(!img&&!text){toast('컷인에 쓸 이미지나 글을 넣어 주세요');return}stgSeenCut=null;stageSet('cut',{id:uid(),img:img||'',text:text||'',at:srvNow()});toast('컷인을 보냈어요')}
-$('#stageBtn').onclick=()=>{const on=!stageOn();lsSet('bt-stage',on);if(!on)stgTab=null;renderStage();if(on&&!stageHasContent()&&isGM())toast('왼쪽 위 버튼으로 배경·스탠딩·세션 카드를 올려 보세요')};
+$('#stageBtn').onclick=()=>{const on=!stageOn();lsSet('bt-stage',on);if(!on)stgTab=null;renderStage();if(on&&!stageHasContent()&&isGM())toast('왼쪽 위 버튼으로 세션 카드·배경·스탠딩을 올려 보세요')};
 $('#stage').addEventListener('click',e=>{
   const t=e.target.closest('[data-stgtab]');if(t){stgTab=stgTab===t.dataset.stgtab?null:t.dataset.stgtab;renderStage();return}
   if(e.target.closest('[data-stgclose]')){stgTab=null;renderStage();return}
   const b=e.target.closest('[data-stg]');if(!b)return;const a=b.dataset.stg,gm=isGM(),cid=b.dataset.cid;
-  if(a==='bgpick'&&gm)stagePick(false,'',k=>stageSet('bg',k));
+  if(a==='bgpick'&&gm)stagePick(2,'',k=>stageSet('bg',k));
   else if(a==='bgdel'&&gm)stageSet('bg',null);
   else if(a==='cardpick'&&gm)stagePick(false,'',k=>stageSet('card.img',k));
   else if(a==='carddel'&&gm)stageSet('card.img','');
@@ -3164,10 +3256,37 @@ $('#stage').addEventListener('click',e=>{
   else if(a==='cutpick'&&gm){const tx=($('#stgCutText')||{}).value||'';stagePick(true,'',k=>sendCut(k,tx.trim()))}
   else if(a==='cuttext'&&gm)sendCut('',(($('#stgCutText')||{}).value||'').trim());
   else if(a==='cutagain'&&gm){const c=stageOf().cut;if(c)sendCut(c.img,c.text)}
+  else if(a==='csgo'&&gm){const id=b.closest('[data-cs]').dataset.cs,x=cutSlots().find(v=>v.id===id);if(x)sendCut(x.img,x.text)}
+  else if(a==='csdel'&&gm){const id=b.closest('[data-cs]').dataset.cs;saveCutSlots(cutSlots().filter(v=>v.id!==id))}
+  else if((a==='cssave'||a==='cssavet'||a==='cssavelast')&&gm){
+    const sl=cutSlots();if(sl.length>=24){toast('컷인 슬롯은 24개까지예요');return}
+    const tx=(($('#stgCutText')||{}).value||'').trim(),nm=((($('#stgSlotName')||{}).value||'').trim()||tx.slice(0,12)||('컷인 '+(sl.length+1))).replace(/\s+/g,' ');
+    if(sl.some(v=>v.name===nm)){toast(`‘${nm}’ 이름의 슬롯이 이미 있어요`);return}
+    const add=(img,text)=>{saveCutSlots([...cutSlots(),{id:uid(),name:nm,img:img||'',text:text||''}]);toast(`‘${nm}’ 슬롯에 저장했어요 · /컷인 ${nm}`)};
+    if(a==='cssave')stagePick(true,'',k=>add(k,tx));
+    else if(a==='cssavet'){if(!tx){toast('저장할 글을 적어 주세요');return}add('',tx)}
+    else{const c=stageOf().cut;if(c)add(c.img,c.text)}}
+  else if(a==='cradd'&&gm){saveCutRules([...cutRules(),{id:uid(),on:true,when:'crit',cid:'',sk:'',img:'',text:'{이름}의 대성공!'}])}
+  else if(a.startsWith('cr')&&gm){const id=b.closest('[data-cr]')&&b.closest('[data-cr]').dataset.cr,rs=cutRules().map(x=>({...x})),r=rs.find(x=>x.id===id);if(!r)return;
+    if(a==='crdel')saveCutRules(rs.filter(x=>x.id!==id));
+    else if(a==='crimg')stagePick(true,'',k=>{const rs2=cutRules().map(x=>({...x})),r2=rs2.find(x=>x.id===id);if(r2){r2.img=k;saveCutRules(rs2)}});
+    else if(a==='crtest')showCut({img:r.img,text:(r.text||'').replace(/\{이름\}/g,'미리보기').replace(/\{결과\}/g,'대성공').replace(/\{기능\}/g,'관찰력')})}
 });
-$('#stage').addEventListener('change',e=>{const b=e.target.closest('[data-stg]');if(!b)return;const a=b.dataset.stg,cid=b.dataset.cid;
+$('#stage').addEventListener('change',e=>{const cf=e.target.dataset.crf;if(cf&&isGM()){const id=e.target.closest('[data-cr]').dataset.cr,rs=cutRules().map(x=>({...x})),r=rs.find(x=>x.id===id);if(!r)return;
+    r[cf]=cf==='on'?e.target.checked:e.target.value.slice(0,40);saveCutRules(rs);return}
+  const b=e.target.closest('[data-stg]');if(!b)return;const a=b.dataset.stg,cid=b.dataset.cid;
   if(a==='cardon'&&isGM())stageSet('card.on',e.target.checked||null);
   else if(a==='standon'){const c=R.chars.find(x=>x.id===cid);if(!c||!(isGM()||canEdit(c)))return;const x=(stageOf().stand||{})[cid];if(!x)return;stageSet('stand.'+cid,{...x,on:e.target.checked,ord:e.target.checked?srvNow():(x.ord||0)})}});
+/* 스크린 확대·축소 (사람마다 따로, 50%~150%) */
+let stgZ=(v=>typeof v==='number'&&v>=.5&&v<=1.5?v:1)(lsGet('bt-stg-zoom'));
+function stgZoomApply(){const w=$('#stgWorld');if(w)w.style.setProperty('--z',stgZ);const v=$('#stgZv');if(v)v.textContent=Math.round(stgZ*100)+'%'}
+function stgZoom(d){stgZ=d===0?1:Math.round(Math.min(1.5,Math.max(.5,stgZ+d))*100)/100;lsSet('bt-stg-zoom',stgZ);stgZoomApply()}
+$('#stgZoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;stgZoom(b.dataset.z==='+'?.1:b.dataset.z==='-'?-.1:0)});
+$('#stage').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||e.target.closest('.stg-pop'))return;e.preventDefault();stgZoom(e.deltaY>0?-.1:.1)},{passive:false});
+const stgRT={};
+$('#stage').addEventListener('input',e=>{const r=e.target.dataset.stgr;if(!r||!isGM())return;const v=Math.max(.1,Math.min(1,(+e.target.value||100)/100));
+  R.stage=R.stage||{};R.stage[r]=v;$('#stgBg').style.opacity=String(v);const l=e.target.closest('.stg-f').querySelector('[data-stgopv]');if(l)l.textContent=Math.round(v*100)+'%';
+  clearTimeout(stgRT[r]);stgRT[r]=setTimeout(()=>stageSet(r,v),400)});
 const stgFT={};
 $('#stage').addEventListener('input',e=>{const f=e.target.dataset.stgf;if(!f||!isGM())return;const v=e.target.value.slice(0,60);R.stage=R.stage||{};setPath(R.stage,f,v);clearTimeout(stgFT[f]);stgFT[f]=setTimeout(()=>{delete stgFT[f];stageSet(f,v)},500);
   const card=$('#stgCard');if(!card.hidden){const h=card.querySelector('h2'),sub=card.querySelector('.stg-card-txt p:not(.stg-card-note)');if(f==='card.title'&&h)h.textContent=v||R.name}});
@@ -3236,7 +3355,7 @@ const avWrap=(inner,keys,cls='')=>{const ks=stKeysOk(keys);return `<span class="
 let AVS={};
 function msgAv(m,ch){if(m.av==='none')return null;if(m.av&&AVS[m.av])return AVS[m.av];return ch?ch.avatar:null}
 function onAvatars(o){const had=Object.keys(AVS).length;AVS=o||{};if(Object.keys(AVS).length!==had){lastLogHTML='';renderLog(false);if(R)renderStage()}}
-function stageFocusUpdate(){if(!R||!stageOn())return;const last=[...M].reverse().find(m=>m.cid&&(m.type==='say'||m.type==='narr'||m.type==='dice'));const f=last?last.cid:null;if(f!==stgFocus)renderStage()}
+function stageFocusUpdate(){diceCutCheck();if(!R||!stageOn())return;const last=[...M].reverse().find(m=>m.cid&&(m.type==='say'||m.type==='narr'||m.type==='dice'));const f=last?last.cid:null;if(f!==stgFocus)renderStage()}
 /* 판정 배지: '관찰력' → ✷ 관찰력 판정 ✷, '이성 0/1D4' → ✷ 이성 판정 0/1D4 ✷ (이성은 붉은색) */
 /* 판정 배지 배경색: 맨 앞에 색 이름(빨강·파랑…)이나 #색코드를 적으면 그 색으로 칠해요 */
 const CK_COL={'검정':'#18161d','검은':'#18161d','빨강':'#8e1018','빨간':'#8e1018','적':'#8e1018','파랑':'#1f3f8f','파란':'#1f3f8f','초록':'#1d6b3a','녹색':'#1d6b3a','노랑':'#a8771c','노란':'#a8771c','금색':'#a8771c','보라':'#5b2fa8','회색':'#5e5a66','남색':'#1b2550','갈색':'#5a3a22','분홍':'#b13a6e','하늘':'#2a7fb8',
@@ -3386,6 +3505,10 @@ async function send(){
   if(sending||!R)return;
   const ta=$('#msg'),text=ta.value.trim();
   $('#acPop').hidden=true;acItems=[];
+  // "/컷인 이름" → 저장해 둔 컷인 슬롯을 띄워요 (방장만, 매크로에 넣어 쓰기 좋아요)
+  const cm=text.match(/^\/(컷인|cutin|ci)\s+(.+)$/i);
+  if(cm&&!pendingImg){if(!isGM()){toast('컷인은 방장만 보낼 수 있어요');return}const nm=cm[2].trim(),sl=cutSlots(),hit=sl.find(x=>x.name===nm)||sl.find(x=>x.name.startsWith(nm))||sl[(+nm||0)-1];
+    if(!hit){toast(`‘${nm}’ 컷인 슬롯이 없어요. 스크린 → ✨ 컷인에서 저장해 주세요`);return}ta.value='';autoGrow();sendCut(hit.img,hit.text);return}
   if(chTab==='ooc'){
     if(pendingImg){toast('사담에는 이미지를 보낼 수 없어요');return}
     if(!text)return;ta.value='';autoGrow();ta.focus();
@@ -3428,7 +3551,22 @@ async function send(){
   const ok=await push({type:useMode,text:body,...extra,...ns,...(img?{img}:{})},onceCid);
   if(!ok){if(!ta.value.trim())ta.value=text;else ta.value=text+'\n'+ta.value;if(!pendingImg)pendingImg=img;showAttach();autoGrow()}
 }
-function autoGrow(){const t=$('#msg');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,180)+'px'}
+function autoGrow(){const t=$('#msg');if($('#composer').classList.contains('sized')){t.style.height='';return}t.style.height='auto';t.style.height=Math.min(t.scrollHeight,180)+'px'}
+/* 채팅 너비(스크린을 켰을 때) · 입력 칸 높이 조절: 끌어서 바꾸고, 두 번 누르면 원래대로 (이 기기에 기억해요) */
+(()=>{
+  const app=$('#roomView'),comp=$('#composer');
+  const setW=w=>{if(w)app.style.setProperty('--chat-w',w+'px');else app.style.removeProperty('--chat-w')};
+  const setH=h=>{if(h){comp.style.setProperty('--comp-h',h+'px');comp.classList.add('sized')}else{comp.style.removeProperty('--comp-h');comp.classList.remove('sized')}autoGrow()};
+  const w0=lsGet('bt-chat-w'),h0=lsGet('bt-comp-h');if(typeof w0==='number')setW(w0);if(typeof h0==='number')setH(h0);
+  const drag=(el,onMove,onEnd)=>{el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('on');document.documentElement.classList.add('resizing');
+    const mv=ev=>onMove(ev),up=()=>{el.classList.remove('on');document.documentElement.classList.remove('resizing');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);onEnd()};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})};
+  let cw=null,ch=null;
+  drag($('#chatResize'),e=>{const r=$('#roomMain').getBoundingClientRect(),ar=app.getBoundingClientRect();cw=Math.round(Math.max(320,Math.min(ar.width-360,r.right-e.clientX)));setW(cw)},()=>{if(cw)lsSet('bt-chat-w',cw)});
+  drag($('#compResize'),e=>{const r=comp.getBoundingClientRect(),mr=$('#roomMain').getBoundingClientRect();ch=Math.round(Math.max(130,Math.min(mr.height*.75,r.bottom-e.clientY)));setH(ch)},()=>{if(ch)lsSet('bt-comp-h',ch)});
+  $('#chatResize').addEventListener('dblclick',()=>{setW(null);lsSet('bt-chat-w',null);toast('채팅 너비를 원래대로 돌렸어요')});
+  $('#compResize').addEventListener('dblclick',()=>{setH(null);lsSet('bt-comp-h',null);toast('입력 칸 높이를 원래대로 돌렸어요')});
+})();
 /* 입력창에서 드래그한 범위를 기억해 둬요. 버튼을 눌러 포커스가 빠져도(특히 모바일) 고른 글자에 효과가 붙어요 */
 let msgSel=null;
 /* 판정 지문을 쓰는 중이면 색 버튼이 배지 배경색이 돼요 (맨 앞에 색을 붙이거나 바꿔요) */
@@ -3465,17 +3603,18 @@ async function takeImage(file){
     pendingImg=data;showAttach();$('#msg').focus();
   }catch(e){toast('이미지를 읽지 못했어요. 다른 파일을 골라 주세요')}
 }
-/* 메뉴: 자주 보는 것(참가 코드 · 참가자 · 캐릭터)만 두고, 방 설정과 글 꾸밈 · 단축키는 옆에 따로 열어요 */
+/* 메뉴: 참가 코드 · 참가자 · 방 설정을 바로 보여 주고, 글 꾸밈 · 단축키는 옆에 따로 열어요. 캐릭터는 따로 뜨는 창이에요 */
 function ddInit(){
   const set=$('#roomSetSec');if(!set||set.dataset.ddMoved)return;set.dataset.ddMoved=1;
-  const sc=set.parentNode;['#side .dd-code','#side [data-fold="members"]','#side [data-fold="chars"]'].forEach(q=>{const el=$(q);if(el)sc.insertBefore(el,set)});
+  const sc=set.parentNode;['#side .dd-code','#side [data-fold="members"]'].forEach(q=>{const el=$(q);if(el)sc.insertBefore(el,set)});
+  const home=document.createElement('div');home.id='charsHome';home.hidden=true;document.body.appendChild(home);const cs=$('#side [data-fold="chars"]');if(cs){cs.classList.add('chars-sec');home.appendChild(cs)}
   const sub=document.createElement('div');sub.className='dd-sub';sub.id='ddSub';sub.hidden=true;sub.setAttribute('role','dialog');
   sub.innerHTML='<div class="dd-sub-h"><b id="ddSubT"></b><button class="x" type="button" data-ddsubclose aria-label="닫기">✕</button></div><div class="dd-sub-b"><div data-ddg="set"></div><div data-ddg="help"></div></div>';
   document.body.appendChild(sub);
   const gs=sub.querySelector('[data-ddg="set"]'),gh=sub.querySelector('[data-ddg="help"]');
-  gs.append($('#roomSetSec'),$('#coverSec'));gh.append($('#side [data-fold="cheat"]'),$('#side [data-fold="keys"]'));
+  gh.append($('#side [data-fold="cheat"]'),$('#side [data-fold="keys"]'));
   const links=document.createElement('div');links.className='dd-links';
-  links.innerHTML='<button type="button" data-ddsub="set" id="ddSetBtn">⚙️ 방 설정</button><button type="button" data-ddsub="help">❔ 글 꾸밈 · 단축키</button>';
+  links.innerHTML='<button type="button" data-ddsub="help">❔ 글 꾸밈 · 단축키</button>';
   sc.appendChild(links);
   links.addEventListener('click',e=>{const b=e.target.closest('[data-ddsub]');if(b)ddSub(b.dataset.ddsub)});
   sub.addEventListener('click',e=>{if(e.target.closest('[data-ddsubclose]'))ddSub(null)});
@@ -3575,6 +3714,7 @@ $('#exportBtn').onclick=()=>{const open=$('#exportMenu').hidden;closeMenus('expo
 
 /* ---------------- 명령어 자동완성 ---------------- */
 const AC_CMDS=[
+  {c:'/컷인',a:['/cutin'],d:'저장한 컷인 보내기 (방장)',ex:'/컷인 등장',ins:'/컷인 '},
   {c:'/r',a:['/roll','/ㄱ'],d:'주사위 굴리기',ex:'/r 2d6+1 피해',ins:'/r '},
   {c:'/r 1d100<=',d:'기능치 판정 (CoC)',ex:'/r 1d100<=60 관찰력',ins:'/r 1d100<='},
   {c:'/rb',a:['/보너스'],d:'보너스 주사위 1개로 판정',ex:'/rb 60 관찰력',ins:'/rb '},
@@ -4244,7 +4384,7 @@ function closeSheet(cid){
   flushSheet();flushSecretW(cid);if(w.st.secretUnsub)w.st.secretUnsub();
   w.el.remove();wins.delete(cid);if(sheetCid===cid){sheetCid=null;SE=null}
 }
-function closeAllSheets(){for(const cid of [...wins.keys()])closeSheet(cid);$$('#sheets .sheet').forEach(el=>el.remove())}
+function closeAllSheets(){for(const cid of [...wins.keys()])closeSheet(cid);charsHomeBack();$$('#sheets .sheet').forEach(el=>el.remove())}
 function closeTopSheet(){const all=$$('#sheets .sheet');if(!all.length)return false;const top=all.reduce((a,b)=>(+b.style.zIndex||0)>(+a.style.zIndex||0)?b:a);
   if(top.dataset.cid)closeSheet(top.dataset.cid);else top.remove();return true}
 (()=>{
@@ -4709,6 +4849,13 @@ function openShow(sid){
   el.innerHTML=winHead(x.title||'이미지','방장이 띄운 이미지 · 🖼에서 다시 볼 수 있어요')+`<div class="sheet-body fwin-body"><img class="show-img" src="${safeImg(x.img)}" alt="${esc(x.title||'이미지')}"></div>`;
   if(isNew)finishWin(el,520,480);
 }
+/* 캐릭터 목록: 이미지 모아보기처럼 따로 뜨는 창이에요. 닫으면 목록은 숨겨 둔 자리로 돌아가요 */
+function charsHomeBack(){const cs=$('.chars-sec'),h=$('#charsHome');if(cs&&h&&cs.parentNode!==h)h.appendChild(cs)}
+function openCharsWin(){const {el,isNew}=fwin('chars','bt-win-chars','캐릭터');
+  if(isNew){el.innerHTML=winHead('캐릭터','이름을 누르면 그 캐릭터로 말해요 · 📜 시트')+'<div class="sheet-body fwin-body chars-win"></div>';
+    el.querySelector('.chars-win').appendChild($('.chars-sec'));el.addEventListener('winclose',charsHomeBack);finishWin(el,300,360)}
+  syncToolBtns()}
+$('#charsBtn').onclick=()=>{if(!R)return;if(!toggleOff('chars'))openCharsWin();syncToolBtns()};
 function openGallery(){const {el,isNew}=fwin('gallery','bt-win-gal','이미지 모아보기');renderGallery();if(isNew)finishWin(el,440,520)}
 function renderGallery(){
   const el=$('#sheets .sheet[data-win="gallery"]');if(!el||!R)return;
@@ -5088,7 +5235,7 @@ $('#memoBtn').onclick=()=>{if(!toggleOff('memo'))openMemo()};
 /* 열려 있는 창의 버튼은 눌린 모양으로 보여 줘요 */
 function syncToolBtns(){
   const has=k=>!!$(`#sheets .sheet[data-win="${k}"]`);
-  $('#memoBtn').setAttribute('aria-pressed',has('memo'));$('#galBtn').setAttribute('aria-pressed',has('gallery'));$('#bgmBtn').setAttribute('aria-pressed',has('bgm'));
+  $('#memoBtn').setAttribute('aria-pressed',has('memo'));$('#galBtn').setAttribute('aria-pressed',has('gallery'));$('#charsBtn').setAttribute('aria-pressed',has('chars'));$('#bgmBtn').setAttribute('aria-pressed',has('bgm'));
   const sp=R&&speaker();$('#sheetBtn').setAttribute('aria-pressed',!!(sp&&wins.has(sp.id)));
   $$('#chars [data-sheet]').forEach(b=>b.classList.toggle('on',wins.has(b.dataset.sheet)));
 }
